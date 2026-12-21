@@ -2,7 +2,7 @@
 // data/retrieval-index.json (enabled-record chunks + versions). Never modifies data/master.json.
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { buildChunks, chunksVersion } from "../lib/retrieval.ts";
+import { buildChunks, chunksVersion, isRecordEnabled } from "../lib/retrieval.ts";
 import { validateMaster } from "./master-validate.mjs";
 
 const raw = fs.readFileSync("data/master.json");
@@ -14,7 +14,7 @@ const out = {
   master_sha256: crypto.createHash("sha256").update(raw).digest("hex"),
   chunks_version: chunksVersion(chunks),
   records: master.records.length,
-  enabled: master.records.filter((r) => r.indexable).length,
+  enabled: (() => { const byId = new Map(master.records.map((r) => [r.id, r])); return master.records.filter((r) => isRecordEnabled(r, byId)).length; })(),
   chunks,
 };
 fs.writeFileSync("data/retrieval-index.json", JSON.stringify(out));

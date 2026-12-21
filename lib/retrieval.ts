@@ -5,9 +5,31 @@
 
 export type MasterEmployer = { status: string; employer: string | null; position: string | null } | null;
 export type MasterRole = { title: string | null; company: string | null; dates: string | null; bullets: string[] };
+export type PortfolioCardMeta = {
+  slug: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  company: string;
+  year: string;
+  kind: string;
+  outcome: string;
+  tags: string[];
+  portfolio_url: string;
+  embeds?: { label: string; url: string; kind: string }[];
+};
+export type PortfolioSiteData = {
+  profile: { name: string; title: string; lede: string; summary: string; education?: { degree: string; school: string; years: string; place: string } };
+  metrics: { value: string; label: string; detail: string }[];
+  philosophy: { n: string; title: string; body: string }[];
+  timeline: { period: string; role: string; company: string; location: string; wins: string[] }[];
+  capabilities: { verb: string; headline: string; body: string; items: string[] }[];
+  interests: { slug: string; title: string; lede: string; body: string; relatedSlugs?: string[] }[];
+};
 export type MasterRecordLite = {
   id: string;
-  kind: "repository" | "resume";
+  kind: "repository" | "resume" | "portfolio" | "portfolio-site";
+  parent_id?: string | null;
   indexable: boolean;
   recommendation: string | null;
   title: string;
@@ -25,7 +47,14 @@ export type MasterRecordLite = {
   repository: { name: string } | null;
   deployment: { live_url: string | null; links: { url: string; title: string | null }[] };
   resume?: { name: string | null; title_line: string | null; summary: string; roles: MasterRole[]; skills_paragraphs: string[]; education: string };
+  portfolio_cards?: PortfolioCardMeta[];
+  portfolio_site?: PortfolioSiteData;
 };
+
+/** Whether a record is enabled for retrieval/cards (respects both its own indexable flag and any parent_id toggle). */
+export function isRecordEnabled(r: MasterRecordLite, byId: Map<string, MasterRecordLite>): boolean {
+  return r.indexable && (!r.parent_id || (byId.get(r.parent_id)?.indexable ?? false));
+}
 /** `evidence`: the record's own substantive fields (named employer, description, keywords, functional keywords, skills) — the text a
  * card must match on its own; resume restatements in experience/why/note text do not qualify a card. */
 /** `same`: the chunk's restatement group (see restatementGroups) — records that restate one another share it. */
@@ -60,9 +89,10 @@ function employerLine(r: MasterRecordLite): string {
 /** Chunks for enabled records only. Repository records stay whole (no truncation); the resume is split by section/role. */
 export function buildChunks(records: MasterRecordLite[]): Chunk[] {
   const out: Chunk[] = [];
+  const byId = new Map(records.map((r) => [r.id, r]));
   const groups = restatementGroups(records);
   for (const r of records) {
-    if (!r.indexable) continue;
+    if (!isRecordEnabled(r, byId)) continue;
     if (r.kind === "resume" && r.resume) {
       const R = r.resume;
       const head = `Resume of ${R.name ?? "the portfolio owner"} — ${R.title_line ?? ""}.`;
@@ -82,11 +112,44 @@ export function buildChunks(records: MasterRecordLite[]): Chunk[] {
       r.experience_evidence ? `Experience evidence: ${r.experience_evidence}` : "",
       r.why ? `Why: ${r.why}` : "",
       r.note ? `Note: ${r.note}` : "",
+      r.portfolio_cards?.length
+        ? `Portfolio showcase: ${r.portfolio_cards.map((c) => `${c.title} — ${c.subtitle} (${c.company}, ${c.year}, ${c.kind}): ${c.outcome} Tags: ${c.tags.join(", ")}.`).join(" ")}`
+        : "",
       r.deployment.links.length ? `Deployments: ${r.deployment.links.map((l) => `${l.url}${l.title ? ` (${l.title})` : ""}`).join("; ")}.` : "",
     ];
     const named = r.employer?.status === "named" && r.employer.employer ? r.employer.employer : "";
-    const evidence = [named, r.description || "", r.keywords.join(", "), r.functional_keywords.map((k) => k.term).join(", "), r.skills.join(", ")].join("\n");
-    out.push({ id: r.id, record_id: r.id, group: r.employer?.status || "unknown", part: "record", text: lines.filter(Boolean).join("\n"), evidence });
+    const portfolioEv = (r.portfolio_cards || []).flatMap((c) => [c.title, c.subtitle, c.company, c.outcome, c.tags.join(", ")]);
+    const evidence = [named, r.description || "", r.keywords.join(", "), r.functional_keywords.map((k) => k.term).join(", "), r.skills.join(", "), ...portfolioEv].join("\n");
+    const grp = r.employer?.status || "unknown";
+    if (r.kind === "portfolio-site" && r.portfolio_site) {
+      const S = r.portfolio_site;
+      const head = `Portfolio site (${S.profile.name} — ${S.profile.title}). ${employerLine(r)}`;
+      const aboutText = [
+        head,
+        `About: ${S.profile.lede} ${S.profile.summary}`,
+        S.metrics?.length ? `Metrics: ${S.metrics.map((m) => `${m.value} ${m.label} (${m.detail})`).join("; ")}.` : "",
+      ].filter(Boolean).join("\n");
+      // Site-copy-only chunks have evidence: "" so they enrich RAG answers without creating standalone project cards.
+      out.push({ id: `${r.id}#about`, record_id: r.id, group: grp, part: "about", text: aboutText, evidence: "" });
+      if (S.philosophy?.length) {
+        const philText = `${head}\nPhilosophy: ${S.philosophy.map((p) => `${p.n} ${p.title}: ${p.body}`).join(" ")}`;
+        out.push({ id: `${r.id}#philosophy`, record_id: r.id, group: grp, part: "philosophy", text: philText, evidence: "" });
+      }
+      if (S.timeline?.length) {
+        const tlText = `${head}\nCareer Timeline: ${S.timeline.map((t) => `${t.role} at ${t.company} (${t.period}, ${t.location}): ${t.wins.join("; ")}`).join(" | ")}`;
+        out.push({ id: `${r.id}#timeline`, record_id: r.id, group: grp, part: "timeline", text: tlText, evidence: "" });
+      }
+      if (S.capabilities?.length) {
+        const vibeText = `${head}\nMy Vibe (Lead, Build, Ship): ${S.capabilities.map((c) => `${c.verb} — ${c.headline} ${c.body} (${c.items.join(", ")})`).join(" | ")}`;
+        out.push({ id: `${r.id}#vibe`, record_id: r.id, group: grp, part: "vibe", text: vibeText, evidence: "" });
+      }
+      if (S.interests?.length) {
+        const talText = `${head}\nTalents / Insatiable Curiosity: ${S.interests.map((it) => `${it.title} — ${it.lede} ${it.body}`).join(" | ")}`;
+        out.push({ id: `${r.id}#talents`, record_id: r.id, group: grp, part: "talents", text: talText, evidence: "" });
+      }
+      continue;
+    }
+    out.push({ id: r.id, record_id: r.id, group: grp, part: "record", text: lines.filter(Boolean).join("\n"), evidence });
   }
   for (const c of out) c.same = groups.get(c.record_id) ?? c.record_id;
   return out;
@@ -137,7 +200,7 @@ export type SearchResult = { intent: Intent; hits: Hit[]; records: { id: string;
 
 /** BM25 (k1 1.2, b 0.75) with intent expansion, resume pinning for broad questions and per-record diversity. */
 export function search(chunks: Chunk[], query: string, opts: SearchOptions = {}): SearchResult {
-  const k = opts.k ?? 12, perRecord = opts.perRecord ?? 2;
+  const k = opts.k ?? 18, perRecord = opts.perRecord ?? 2;
   const intent = detectIntent(query);
   const docs = chunks.map((c) => tokenize(c.text));
   const N = docs.length || 1;
@@ -291,7 +354,8 @@ export function aboutPerson(title: string | undefined, person: string | null | u
  * ("resume" for the resume's group, otherwise the group's first record in master order).
  */
 export function restatementGroups(records: MasterRecordLite[]): Map<string, string> {
-  const recs = records.filter((r) => r.indexable);
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const recs = records.filter((r) => isRecordEnabled(r, byId));
   const person = recs.find((r) => r.kind === "resume")?.resume?.name ?? null;
   const parent = recs.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));

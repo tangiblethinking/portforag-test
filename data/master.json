@@ -16,14 +16,21 @@
     "resume": {
       "path": "public/resume.html",
       "sha256": "8595f33e80b8cd845f7c33421094d6acd1e0233992ebf99fe5dc0c88133f080c"
+    },
+    "portfoprod": {
+      "path": "data/source/portfoprod-content.json",
+      "sha256": "90efd8756dbcaf043f33a4b28e73019bb03c0a44d301f2984d3ee26ccc4ccba1",
+      "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+      "cards": 14
     }
   },
   "counts": {
-    "records": 87,
+    "records": 92,
     "repository": 86,
+    "portfolio": 4,
     "resume": 1,
-    "images": 72,
-    "indexable": 61
+    "images": 76,
+    "indexable": 66
   },
   "refresh": {
     "carried_over": [
@@ -140,6 +147,7 @@
       "https://opodesignonovo.vercel.app": "opodesignonovo",
       "https://pcms-zeta.vercel.app": "pcms",
       "https://pearl-directorof-product-design.vercel.app": "pearldirectorofproductdesign",
+      "https://persona-gen-prospectives.figma.site": "portfoprod.opportunity-mapping",
       "https://personabehaviorgravitas.vercel.app": "personabehaviorgravitas",
       "https://persongratadata.vercel.app": "persongratadata",
       "https://portfocorrect.vercel.app": "portfocorrect",
@@ -157,11 +165,21 @@
       "https://test-recruiter.vercel.app": "testrecruiter",
       "https://testingonly001.vercel.app": "prodportfo",
       "https://teststudynew.vercel.app": "teststudynew",
+      "https://tinyurl.com/ProspectivesVIP022026sarah02": "portfoprod.opportunity-mapping",
+      "https://tinyurl.com/customerAnalysisNetwork": "portfoprod.org-visibility",
+      "https://ux-r-and-d-and-a.figma.site": "portfoprod.org-visibility",
       "https://uxapex.com": "appprotoneorouter",
+      "https://uxapex.com/portfolio/work/mine-accounting": "portfoprod.mine-accounting",
+      "https://uxapex.com/portfolio/work/opportunity-mapping": "portfoprod.opportunity-mapping",
+      "https://uxapex.com/portfolio/work/org-visibility": "portfoprod.org-visibility",
+      "https://uxapex.com/portfolio/work/total-rewards": "portfoprod.total-rewards",
       "https://uxlegal.vercel.app": "html-test",
       "https://uxrnd.vercel.app": "uxr2d2",
       "https://virtual-labs-mu.vercel.app": "virtuallabs",
       "https://websitedefaultstate.vercel.app": "appprotoneov000",
+      "https://www.figma.com/board/LIPgSASEQNHDUXcZHBwrMz/Freeport-McMoRan-Resource-Mine-Accouting?node-id=0-1": "portfoprod.mine-accounting",
+      "https://www.figma.com/board/aJJIGQFHG8pfJylWCVZZA7/Freeport-HR-Total-Rewards?node-id=0-1": "portfoprod.total-rewards",
+      "https://www.figma.com/proto/qij6caj079zBLrmbKkzwE0/WIP-Wireframe-Concepts?node-id=3632-48153&scaling=scale-down-width&page-id=1228%3A12478&starting-point-node-id=3632%3A48153&hide-ui=1": "portfoprod.mine-accounting",
       "https://www.uxapex.com": "appprotoneorouter",
       "https://www.uxapex.com/ape": "ape-x-apple-cl007v1-gemini-001",
       "https://www.uxapex.com/cart": "moderncheckout",
@@ -5612,6 +5630,31 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "ux-transformation",
+          "index": "07",
+          "title": "Company-Wide UX Transformation",
+          "subtitle": "From service function to strategic driver",
+          "company": "Multi-company · 2021–2026",
+          "year": "2021 – 2026",
+          "kind": "case-study",
+          "outcome": "Elevated design from a service function to a strategic driver — securing C-suite buy-in and delivering measurable outcomes across e-commerce, mining, and self-storage.",
+          "tags": [
+            "UX Strategy",
+            "Executive Influence",
+            "Workshops"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/ux-transformation",
+          "embeds": [
+            {
+              "label": "Behavioral UX",
+              "url": "https://www.uxapex.com/uxtrans",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -5759,6 +5802,37 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "design-ops",
+          "index": "08",
+          "title": "Design Operations from the Ground Up",
+          "subtitle": "Six tools, one system",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Consolidated six fragmented tools into a unified design system, cutting team inefficiency by 60% and increasing sprint delivery velocity by 35%.",
+          "tags": [
+            "Design Ops",
+            "Systems Thinking",
+            "Team Leadership",
+            "AI Tooling"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/design-ops",
+          "embeds": [
+            {
+              "label": "case-study",
+              "url": "https://opdesignoprojo.vercel.app/",
+              "kind": "app"
+            },
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/designops",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -6041,6 +6115,37 @@
         "conflict: evidence position \"Senior UX Designer / UX Architect\" differs from supplied resume title \"UX Team Lead / Digital Experience\" at Plexus Worldwide"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "ecommerce",
+          "index": "03",
+          "title": "E-Commerce Modernization",
+          "subtitle": "From friction to conversion",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Redesigned the complete e-commerce experience across the US and three international regions — reducing checkout abandonment by 43% through data-driven UX and mobile-first design.",
+          "tags": [
+            "e-Commerce",
+            "UX Strategy",
+            "Mobile-First",
+            "A/B Testing"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/ecommerce",
+          "embeds": [
+            {
+              "label": "Deployment Protoype",
+              "url": "https://www.uxapex.com/cart",
+              "kind": "app"
+            },
+            {
+              "label": "Customer Aquisition Study",
+              "url": "https://www.uxapex.com/ecomm",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -7017,6 +7122,31 @@
         "conflict: evidence position \"Senior UX Designer / UX Architect\" differs from supplied resume title \"UX Team Lead / Digital Experience\" at Plexus Worldwide"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "terms-consent",
+          "index": "02",
+          "title": "The Ts & Cs through UX",
+          "subtitle": "Shaping effortless consent",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Increased compliance with new and existing members through easy opt-in experiences — surfacing consent instead of burying it in nested accordions at the moment of purchase.",
+          "tags": [
+            "Legal",
+            "Consent",
+            "Cognitive Load"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/terms-consent",
+          "embeds": [
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/laws",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -7169,6 +7299,35 @@
         "conflict: evidence position \"Senior UX Designer / UX Architect\" differs from supplied resume title \"UX Team Lead / Digital Experience\" at Plexus Worldwide"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "information-architecture",
+          "index": "M1",
+          "title": "Information Architecture for Design",
+          "subtitle": "Hierarchy of discovery",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "methodology",
+          "outcome": "Redesign is not simply an aesthetic venture. Function, with the needs of the audience, shaped how people use their own intuition for discovery.",
+          "tags": [
+            "Information Architecture",
+            "Behavioral Analysis"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/information-architecture",
+          "embeds": [
+            {
+              "label": "Information Architecture Strategy",
+              "url": "https://www.uxapex.com/ia",
+              "kind": "html"
+            },
+            {
+              "label": "IA Breakdown",
+              "url": "https://www.figma.com/board/xGM5BU3EYuIdFffxKi7VUz/IA-for-Ambassador-Incetives?node-id=1-56",
+              "kind": "figma"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -8094,6 +8253,37 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "ecommerce",
+          "index": "03",
+          "title": "E-Commerce Modernization",
+          "subtitle": "From friction to conversion",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Redesigned the complete e-commerce experience across the US and three international regions — reducing checkout abandonment by 43% through data-driven UX and mobile-first design.",
+          "tags": [
+            "e-Commerce",
+            "UX Strategy",
+            "Mobile-First",
+            "A/B Testing"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/ecommerce",
+          "embeds": [
+            {
+              "label": "Deployment Protoype",
+              "url": "https://www.uxapex.com/cart",
+              "kind": "app"
+            },
+            {
+              "label": "Customer Aquisition Study",
+              "url": "https://www.uxapex.com/ecomm",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -8246,6 +8436,36 @@
         "conflict: evidence position \"Senior UX Designer / UX Architect\" differs from supplied resume title \"UX Team Lead / Digital Experience\" at Plexus Worldwide"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "order-management",
+          "index": "M4",
+          "title": "Order Management Architecture",
+          "subtitle": "Workflow optimization · labor ROI",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "methodology",
+          "outcome": "Revamp and overhaul to batch-process stuck customer orders and push them to fulfillment — gather, organize, submit, check.",
+          "tags": [
+            "Operations",
+            "Research",
+            "Labor"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/order-management",
+          "embeds": [
+            {
+              "label": "UX Design Strategy",
+              "url": "https://www.uxapex.com/oma",
+              "kind": "html"
+            },
+            {
+              "label": "Updated UI",
+              "url": "/work/oma-ui.png",
+              "kind": "image"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -8386,6 +8606,37 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "design-ops",
+          "index": "08",
+          "title": "Design Operations from the Ground Up",
+          "subtitle": "Six tools, one system",
+          "company": "Plexus Worldwide",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Consolidated six fragmented tools into a unified design system, cutting team inefficiency by 60% and increasing sprint delivery velocity by 35%.",
+          "tags": [
+            "Design Ops",
+            "Systems Thinking",
+            "Team Leadership",
+            "AI Tooling"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/design-ops",
+          "embeds": [
+            {
+              "label": "case-study",
+              "url": "https://opdesignoprojo.vercel.app/",
+              "kind": "app"
+            },
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/designops",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -8522,6 +8773,31 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "shipping-outcomes",
+          "index": "06",
+          "title": "Scaling Company Efforts",
+          "subtitle": "Delivering and shipping faster",
+          "company": "Design Operations",
+          "year": "2025",
+          "kind": "case-study",
+          "outcome": "A unified source of truth that creates bilateral accountability, ensures product consistency, and improves communication between design, engineering, product, and business.",
+          "tags": [
+            "Product Governance",
+            "Onboarding",
+            "Accountability"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/shipping-outcomes",
+          "embeds": [
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/collaboration",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -9298,6 +9574,36 @@
         "conflict: evidence position \"Senior UX Designer / UX Architect\" differs from supplied resume title \"UX Team Lead / Digital Experience\" at Plexus Worldwide"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "persona-revenue",
+          "index": "05",
+          "title": "Scaling Revenue from Behavioral Metrics",
+          "subtitle": "Insight as an operating system",
+          "company": "Plexus Worldwide",
+          "year": "2025 – 2026",
+          "kind": "case-study",
+          "outcome": "Enabled the organization to operate as a coordinated, insight-driven engine to optimize brand discovery, member expansion, and subscription volumes.",
+          "tags": [
+            "Systems Governance",
+            "Cross-Functional Strategy",
+            "Personas"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/persona-revenue",
+          "embeds": [
+            {
+              "label": "Persona generator",
+              "url": "https://persona-gen-prospectives.figma.site/",
+              "kind": "prototype"
+            },
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/persona",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -9694,6 +10000,895 @@
         "missing: named employer (status portfolio)",
         "missing: dates"
       ],
+      "manual": {},
+      "source_values": {}
+    },
+    {
+      "id": "portfoprod.mine-accounting",
+      "kind": "portfolio",
+      "parent_id": "portfoprod",
+      "indexable": true,
+      "recommendation": "Core",
+      "title": "Mine Resource Accounting",
+      "title_source": "portfoprod src/data/work.ts",
+      "description": "A smart tool that dynamically calculates mine resources to project production targets, total life of a mine site, and a source of truth for site data.",
+      "purpose": "A smart tool that dynamically calculates mine resources to project production targets, total life of a mine site, and a source of truth for site data.",
+      "functional_keywords": [
+        {
+          "term": "Fin-Tech",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Strategic Planning",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Industrial",
+          "basis": "portfoprod"
+        }
+      ],
+      "functional_keywords_note": "",
+      "keywords": [
+        "Fin-Tech",
+        "Strategic Planning",
+        "Industrial",
+        "Life of mine, source of truth",
+        "Methodology",
+        "WIP Finance",
+        "Sierrita",
+        "Data Input",
+        "WIP Calc",
+        "LT NRV",
+        "Prior QTR Ending",
+        "Cat II - Leach",
+        "System Data Value",
+        "Manual Override",
+        "Override Reason",
+        "Error in Sum",
+        "Leach Stockpiles",
+        "mine site",
+        "dashboard"
+      ],
+      "skills": [
+        "Fin-Tech",
+        "Strategic Planning",
+        "Industrial"
+      ],
+      "skills_note": "",
+      "contribution_note": "",
+      "employer": {
+        "status": "named",
+        "employer": "Freeport-McMoRan",
+        "position": null,
+        "position_basis": "portfoprod src/data/work.ts lists company only",
+        "evidence": "portfoprod work card M6 (mine-accounting)",
+        "sources": [
+          "portfoprod src/data/work.ts"
+        ],
+        "refs": []
+      },
+      "experience_evidence": "Freeport-McMoRan (2023): Life of mine, source of truth. A smart tool that dynamically calculates mine resources to project production targets, total life of a mine site, and a source of truth for site data.",
+      "dates": {
+        "display": "2023",
+        "source_field": "portfoprod.work.year"
+      },
+      "resume_sections": [
+        "Experience"
+      ],
+      "summary_use": "",
+      "family": "Methodology",
+      "why": "Portfolio methodology (M6): Life of mine, source of truth.",
+      "confidence": "high",
+      "note": "Image text (mine.png): Header \"WIP Finance\" (Preparer) with selectors Month End, Sierrita, 01 - Jan, 2023; left navigation Data Input, Review, WIP Calc, % Comp., LT NRV, Report; step tabs Prior QTR Ending, Cost, Cat II, Cat IV, Cat V, Cat VI; status legend System Data Value, Updated Value, Attention Needed; table \"Cat II - Leach\" with columns System Data, Manual Override, Override Reason and rows GL Inventory Balance Prior (QTR Ending), Beginning Balance Lbs (Prior QTR Ending), Class 1 - ROM Leach Stockpiles, Class 2 - Pre-Crushing Leach Ore Stockpiles, Class 3 - Post Crushing Leach Ore Stockpiles, Class 4 - Heap Leach Ore Stockpiles Permanent, Class 10 - Inventories in SX (in solutions), Class 11 - Inventories in EW (solutions), Class 12 - Inventories in EW (Plated but not Harvested); validation dialog \"Error in Sum\" (\"The edited values are not equal to the edited sum. Revision of edited values is required before calculation.\"); footer \"Not Certified: Calc Ver. 2023.04.28.001\" and \"Next: Cost\".",
+      "repository": null,
+      "deployment": {
+        "status": "Live",
+        "live_url": "https://uxapex.com/portfolio/work/mine-accounting",
+        "links": [
+          {
+            "url": "https://uxapex.com/portfolio/work/mine-accounting",
+            "status": "live",
+            "title": "Mine Resource Accounting",
+            "vercel_project": "portfoprod"
+          },
+          {
+            "url": "https://www.figma.com/board/LIPgSASEQNHDUXcZHBwrMz/Freeport-McMoRan-Resource-Mine-Accouting?node-id=0-1",
+            "status": "figma",
+            "title": "User Journey Flow",
+            "vercel_project": null
+          },
+          {
+            "url": "https://www.figma.com/proto/qij6caj079zBLrmbKkzwE0/WIP-Wireframe-Concepts?node-id=3632-48153&scaling=scale-down-width&page-id=1228%3A12478&starting-point-node-id=3632%3A48153&hide-ui=1",
+            "status": "prototype",
+            "title": "User FLow Prototype",
+            "vercel_project": null
+          }
+        ],
+        "vercel_projects": [
+          {
+            "p": "portfoprod",
+            "st": "READY"
+          }
+        ],
+        "router_path": "/portfolio/work/mine-accounting",
+        "old_homepage": null
+      },
+      "supporting_evidence": [
+        "src/data/work.ts",
+        "public/work/mine.png"
+      ],
+      "image": {
+        "src": "/evidence/portfoprod--mine-accounting.png",
+        "file": "portfoprod--mine-accounting.png",
+        "source_path": "portfoprod-images/portfoprod--mine-accounting.png",
+        "sha256": "97007f937ac9e0b0b7bb9a1e483a06edd6fae19212d9a0fbb477e5c09f58430a",
+        "alt": "Mine Resource Accounting — Life of mine, source of truth (Freeport-McMoRan)",
+        "width": 1763,
+        "height": 1034,
+        "captured_url": "https://uxapex.com/portfolio/work/mine-accounting",
+        "status": "captured",
+        "captured": null
+      },
+      "images": [
+        {
+          "src": "/evidence/portfoprod--mine-accounting.png",
+          "file": "portfoprod--mine-accounting.png",
+          "source_path": "portfoprod-images/portfoprod--mine-accounting.png",
+          "sha256": "97007f937ac9e0b0b7bb9a1e483a06edd6fae19212d9a0fbb477e5c09f58430a",
+          "alt": "Mine Resource Accounting — Life of mine, source of truth (Freeport-McMoRan)",
+          "width": 1763,
+          "height": 1034,
+          "captured_url": "https://uxapex.com/portfolio/work/mine-accounting",
+          "status": "captured",
+          "captured": null
+        }
+      ],
+      "sources": [
+        {
+          "type": "portfoprod",
+          "path": "data/source/portfoprod-content.json",
+          "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+          "slug": "mine-accounting"
+        }
+      ],
+      "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
+      "flags": [],
+      "manual": {},
+      "source_values": {}
+    },
+    {
+      "id": "portfoprod.opportunity-mapping",
+      "kind": "portfolio",
+      "parent_id": "portfoprod",
+      "indexable": true,
+      "recommendation": "Core",
+      "title": "Opportunity Mapping",
+      "title_source": "portfoprod src/data/work.ts",
+      "description": "A persona generator based on real-time live data and historic BI datasets — intelligent personas as a scaling strategy.",
+      "purpose": "A persona generator based on real-time live data and historic BI datasets — intelligent personas as a scaling strategy.",
+      "functional_keywords": [
+        {
+          "term": "Personas",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Scaling Strategy",
+          "basis": "portfoprod"
+        }
+      ],
+      "functional_keywords_note": "",
+      "keywords": [
+        "Personas",
+        "Scaling Strategy",
+        "Big data, qualitative output",
+        "Methodology"
+      ],
+      "skills": [
+        "Personas",
+        "Scaling Strategy"
+      ],
+      "skills_note": "",
+      "contribution_note": "",
+      "employer": {
+        "status": "named",
+        "employer": "Plexus Worldwide",
+        "position": null,
+        "position_basis": "portfoprod src/data/work.ts lists company only",
+        "evidence": "portfoprod work card M3 (opportunity-mapping)",
+        "sources": [
+          "portfoprod src/data/work.ts"
+        ],
+        "refs": []
+      },
+      "experience_evidence": "Plexus Worldwide (2026): Big data, qualitative output. A persona generator based on real-time live data and historic BI datasets — intelligent personas as a scaling strategy.",
+      "dates": {
+        "display": "2026",
+        "source_field": "portfoprod.work.year"
+      },
+      "resume_sections": [
+        "Experience"
+      ],
+      "summary_use": "",
+      "family": "Methodology",
+      "why": "Portfolio methodology (M3): Big data, qualitative output.",
+      "confidence": "high",
+      "note": "",
+      "repository": null,
+      "deployment": {
+        "status": "Live",
+        "live_url": "https://uxapex.com/portfolio/work/opportunity-mapping",
+        "links": [
+          {
+            "url": "https://uxapex.com/portfolio/work/opportunity-mapping",
+            "status": "live",
+            "title": "Opportunity Mapping",
+            "vercel_project": "portfoprod"
+          },
+          {
+            "url": "https://persona-gen-prospectives.figma.site/",
+            "status": "prototype",
+            "title": "Persona generator",
+            "vercel_project": null
+          },
+          {
+            "url": "https://tinyurl.com/ProspectivesVIP022026sarah02",
+            "status": "prototype",
+            "title": "Generated Persona",
+            "vercel_project": null
+          }
+        ],
+        "vercel_projects": [
+          {
+            "p": "portfoprod",
+            "st": "READY"
+          }
+        ],
+        "router_path": "/portfolio/work/opportunity-mapping",
+        "old_homepage": null
+      },
+      "supporting_evidence": [
+        "src/data/work.ts"
+      ],
+      "image": {
+        "src": "/evidence/portfoprod--opportunity-mapping.png",
+        "file": "portfoprod--opportunity-mapping.png",
+        "source_path": "portfoprod-images/portfoprod--opportunity-mapping.png",
+        "sha256": "f52fa174606c1b6fa52513bab1f115a6064acd38aafb978acd5760baff942479",
+        "alt": "Opportunity Mapping — Big data, qualitative output (Plexus Worldwide)",
+        "width": 1142,
+        "height": 767,
+        "captured_url": "https://uxapex.com/portfolio/work/opportunity-mapping",
+        "status": "captured",
+        "captured": null
+      },
+      "images": [
+        {
+          "src": "/evidence/portfoprod--opportunity-mapping.png",
+          "file": "portfoprod--opportunity-mapping.png",
+          "source_path": "portfoprod-images/portfoprod--opportunity-mapping.png",
+          "sha256": "f52fa174606c1b6fa52513bab1f115a6064acd38aafb978acd5760baff942479",
+          "alt": "Opportunity Mapping — Big data, qualitative output (Plexus Worldwide)",
+          "width": 1142,
+          "height": 767,
+          "captured_url": "https://uxapex.com/portfolio/work/opportunity-mapping",
+          "status": "captured",
+          "captured": null
+        }
+      ],
+      "sources": [
+        {
+          "type": "portfoprod",
+          "path": "data/source/portfoprod-content.json",
+          "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+          "slug": "opportunity-mapping"
+        }
+      ],
+      "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
+      "flags": [],
+      "manual": {},
+      "source_values": {}
+    },
+    {
+      "id": "portfoprod.org-visibility",
+      "kind": "portfolio",
+      "parent_id": "portfoprod",
+      "indexable": true,
+      "recommendation": "Core",
+      "title": "Org Visibility for Research",
+      "title_source": "portfoprod src/data/work.ts",
+      "description": "A customizable, easily shared, and trackable solution for organization-wide communication — so research is understood when analysis is easy to follow.",
+      "purpose": "A customizable, easily shared, and trackable solution for organization-wide communication — so research is understood when analysis is easy to follow.",
+      "functional_keywords": [
+        {
+          "term": "Knowledge",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "B2B",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Research Ops",
+          "basis": "portfoprod"
+        }
+      ],
+      "functional_keywords_note": "",
+      "keywords": [
+        "Knowledge",
+        "B2B",
+        "Research Ops",
+        "Analysis, planning, shared knowledge",
+        "Methodology"
+      ],
+      "skills": [
+        "Knowledge",
+        "B2B",
+        "Research Ops"
+      ],
+      "skills_note": "",
+      "contribution_note": "",
+      "employer": {
+        "status": "named",
+        "employer": "Plexus Worldwide",
+        "position": null,
+        "position_basis": "portfoprod src/data/work.ts lists company only",
+        "evidence": "portfoprod work card M2 (org-visibility)",
+        "sources": [
+          "portfoprod src/data/work.ts"
+        ],
+        "refs": []
+      },
+      "experience_evidence": "Plexus Worldwide (2026): Analysis, planning, shared knowledge. A customizable, easily shared, and trackable solution for organization-wide communication — so research is understood when analysis is easy to follow.",
+      "dates": {
+        "display": "2026",
+        "source_field": "portfoprod.work.year"
+      },
+      "resume_sections": [
+        "Experience"
+      ],
+      "summary_use": "",
+      "family": "Methodology",
+      "why": "Portfolio methodology (M2): Analysis, planning, shared knowledge.",
+      "confidence": "high",
+      "note": "",
+      "repository": null,
+      "deployment": {
+        "status": "Live",
+        "live_url": "https://uxapex.com/portfolio/work/org-visibility",
+        "links": [
+          {
+            "url": "https://uxapex.com/portfolio/work/org-visibility",
+            "status": "live",
+            "title": "Org Visibility for Research",
+            "vercel_project": "portfoprod"
+          },
+          {
+            "url": "https://ux-r-and-d-and-a.figma.site/",
+            "status": "prototype",
+            "title": "Template prototype",
+            "vercel_project": null
+          },
+          {
+            "url": "https://tinyurl.com/customerAnalysisNetwork",
+            "status": "app",
+            "title": "Research Exemplar",
+            "vercel_project": null
+          }
+        ],
+        "vercel_projects": [
+          {
+            "p": "portfoprod",
+            "st": "READY"
+          }
+        ],
+        "router_path": "/portfolio/work/org-visibility",
+        "old_homepage": null
+      },
+      "supporting_evidence": [
+        "src/data/work.ts"
+      ],
+      "image": {
+        "src": "/evidence/portfoprod--org-visibility.png",
+        "file": "portfoprod--org-visibility.png",
+        "source_path": "portfoprod-images/portfoprod--org-visibility.png",
+        "sha256": "960e5621b72f4fc718b7166ffa29e748129cd95b64f2140ba3abe980880027b2",
+        "alt": "Org Visibility for Research — Analysis, planning, shared knowledge (Plexus Worldwide)",
+        "width": 1040,
+        "height": 750,
+        "captured_url": "https://uxapex.com/portfolio/work/org-visibility",
+        "status": "captured",
+        "captured": null
+      },
+      "images": [
+        {
+          "src": "/evidence/portfoprod--org-visibility.png",
+          "file": "portfoprod--org-visibility.png",
+          "source_path": "portfoprod-images/portfoprod--org-visibility.png",
+          "sha256": "960e5621b72f4fc718b7166ffa29e748129cd95b64f2140ba3abe980880027b2",
+          "alt": "Org Visibility for Research — Analysis, planning, shared knowledge (Plexus Worldwide)",
+          "width": 1040,
+          "height": 750,
+          "captured_url": "https://uxapex.com/portfolio/work/org-visibility",
+          "status": "captured",
+          "captured": null
+        }
+      ],
+      "sources": [
+        {
+          "type": "portfoprod",
+          "path": "data/source/portfoprod-content.json",
+          "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+          "slug": "org-visibility"
+        }
+      ],
+      "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
+      "flags": [],
+      "manual": {},
+      "source_values": {}
+    },
+    {
+      "id": "portfoprod.site",
+      "kind": "portfolio-site",
+      "parent_id": "portfoprod",
+      "indexable": true,
+      "recommendation": "Supporting",
+      "title": "Portfolio Site Copy (About, Philosophy, Talents & My Vibe)",
+      "title_source": "portfoprod site sections",
+      "description": "13+ years turning complex business to design to development workflows into clean, production-ready software. Naturally, I bridge the gap between craft and technical expertise. I focus on building scalable collaboration that will while ensure every choice grounded in real-world constraints and business impact.",
+      "purpose": "I partner up all other the organization. Be it with founders, product leaders, or engineering teams I make my output clear and oriented in business goals — and then align feasible tasks.",
+      "functional_keywords": [],
+      "functional_keywords_note": "",
+      "keywords": [
+        "About",
+        "Philosophy",
+        "Career Timeline",
+        "Talents",
+        "Insatiable Curiosity",
+        "Structural Sensibility",
+        "My Vibe",
+        "Lead",
+        "Build",
+        "Ship"
+      ],
+      "skills": [],
+      "skills_note": "",
+      "contribution_note": "",
+      "employer": null,
+      "experience_evidence": "",
+      "dates": null,
+      "resume_sections": [
+        "Summary",
+        "Experience"
+      ],
+      "summary_use": "",
+      "family": "Portfolio site copy",
+      "why": "Site copy from uxapex.com/portfolio (About, Philosophy, Timeline, Talents / Insatiable Curiosity, My Vibe, Metrics) for RAG retrieval only (no standalone card).",
+      "confidence": "high",
+      "note": "",
+      "repository": null,
+      "deployment": {
+        "status": null,
+        "live_url": null,
+        "links": [],
+        "vercel_projects": [],
+        "router_path": null,
+        "old_homepage": null
+      },
+      "supporting_evidence": [
+        "src/data/profile.ts",
+        "src/data/interests.ts",
+        "src/routes/index.tsx",
+        "src/routes/about.tsx",
+        "src/routes/interests.tsx"
+      ],
+      "image": null,
+      "images": [],
+      "portfolio_site": {
+        "profile": {
+          "name": "Christopher Kenreigh",
+          "title": "Product Design · Design Leadership · Design Strategy",
+          "lede": "I partner up all other the organization. Be it with founders, product leaders, or engineering teams I make my output clear and oriented in business goals — and then align feasible tasks.",
+          "summary": "13+ years turning complex business to design to development workflows into clean, production-ready software. Naturally, I bridge the gap between craft and technical expertise. I focus on building scalable collaboration that will while ensure every choice grounded in real-world constraints and business impact.",
+          "site": "https://uxapex.com/",
+          "linkedin": "https://www.linkedin.com/in/kenreigh/",
+          "education": {
+            "degree": "Bachelor of Arts",
+            "school": "The Art Institute of Phoenix",
+            "years": "2002 – 2005",
+            "place": "Phoenix, AZ"
+          }
+        },
+        "metrics": [
+          {
+            "value": "43%",
+            "label": "Checkout abandonment reduced",
+            "detail": "Plexus Worldwide"
+          },
+          {
+            "value": "60%",
+            "label": "Tool consolidation efficiency",
+            "detail": "Design Ops · 6 → 1"
+          },
+          {
+            "value": "35%",
+            "label": "Sprint velocity increase",
+            "detail": "AI-augmented workflows"
+          },
+          {
+            "value": "11+",
+            "label": "Years in product design",
+            "detail": "e-Com · Enterprise · Industrial"
+          }
+        ],
+        "philosophy": [
+          {
+            "n": "01",
+            "title": "Set Plans and Goals",
+            "body": "Every design decision must be defensible in business terms. Work is measured in relation to goals — not pixels or deliverables."
+          },
+          {
+            "n": "02",
+            "title": "Systems-Level Contributions",
+            "body": "Design can be leveraged in all departments. Then, this infrastructure aligns communications and collaboration needs. Systems, critique, research, output compound."
+          },
+          {
+            "n": "03",
+            "title": "Lead by teaching",
+            "body": "Feedback and guideance, not just correcting faulty work. The goal is to support sovereignty that helps make better descisions and smarter insight."
+          },
+          {
+            "n": "04",
+            "title": "Listen, Think, Respond",
+            "body": "Getting to the heart of why failure happens is easy. Acknowleding it is more difficult. And owning it will allow the innovations to begin."
+          }
+        ],
+        "timeline": [
+          {
+            "period": "2024 – Present",
+            "role": "Principal Product Designer",
+            "company": "Plexus Worldwide",
+            "location": "Phoenix, AZ · Office",
+            "wins": [
+              "43% reduction in checkout abandonment",
+              "Launched 3 international e-commerce regions",
+              "Consolidated 6 tools into 1 unified design system",
+              "35% sprint velocity increase via LLM tooling"
+            ]
+          },
+          {
+            "period": "2023 – 2024",
+            "role": "UX Consultant",
+            "company": "Independent Practice",
+            "location": "Remote",
+            "wins": [
+              "UX strategy and design systems consulting",
+              "Deepened AI-augmented design workflow practice"
+            ]
+          },
+          {
+            "period": "2022 – 2023",
+            "role": "Senior Product Designer",
+            "company": "Freeport-McMoRan",
+            "location": "Phoenix, AZ · Hybrid",
+            "wins": [
+              "30% improvement in mining worker efficiency",
+              "Scalable UI system across 3 platforms",
+              "Five major releases through C-suite roadmaps"
+            ]
+          },
+          {
+            "period": "2021 – 2022",
+            "role": "Senior Product Designer",
+            "company": "OpenTech Alliance",
+            "location": "Phoenix, AZ · Hybrid",
+            "wins": [
+              "75% increase in POS completion rates",
+              "25% e-commerce fulfillment improvement"
+            ]
+          },
+          {
+            "period": "2020 – 2021",
+            "role": "UX Design Operator",
+            "company": "Siemens",
+            "location": "Phoenix, AZ · Remote",
+            "wins": [
+              "50% reduction in internal data dissemination friction",
+              "Unified design systems across 4 industrial projects"
+            ]
+          },
+          {
+            "period": "2014 – 2019",
+            "role": "Senior UX Designer",
+            "company": "Glynlyon Inc",
+            "location": "Phoenix, AZ · Office",
+            "wins": [
+              "65% increase in product ease of use",
+              "WCAG and ADA compliance across platforms",
+              "Lead designer for Virtual Lab Environments"
+            ]
+          }
+        ],
+        "capabilities": [
+          {
+            "verb": "Lead",
+            "headline": "Grow design organizations.",
+            "body": "Recruiting, mentoring, critique, and the culture where designers do their best work.",
+            "items": [
+              "Team structure and hiring",
+              "Design critique systems",
+              "1:1 development",
+              "Cross-functional alignment"
+            ]
+          },
+          {
+            "verb": "Build",
+            "headline": "Architect systems, not screens.",
+            "body": "Design systems, tooling, process, and research infrastructure that lets teams move without fragmenting.",
+            "items": [
+              "Design systems architecture",
+              "Design operations",
+              "AI-augmented workflows",
+              "Component governance"
+            ]
+          },
+          {
+            "verb": "Ship",
+            "headline": "Translate strategy into outcomes.",
+            "body": "From product vision to launched experience — research, alignment, testing, and the numbers that follow.",
+            "items": [
+              "UX strategy and roadmapping",
+              "e-Commerce optimization",
+              "Usability and A/B testing",
+              "Multi-region launches"
+            ]
+          }
+        ],
+        "interests": [
+          {
+            "slug": "ai-native-discovery",
+            "title": "Using Tech Wisely",
+            "lede": "New technology isn't always the best solution because it's 'new'.",
+            "body": "Today is the sum of the last 10000 years of technology. But is it really creativity to resolve a real need or have needs merely become wants? The mind is truly the tech we all must use wisely.",
+            "cover": "/covers/glass.jpg",
+            "relatedSlugs": [
+              "ai-discovery",
+              "persona-revenue"
+            ]
+          },
+          {
+            "slug": "visual-ergonomics",
+            "title": "Craft and Suitability",
+            "lede": "Function is a requirement of aesthetics.",
+            "body": "The hammer. The capacitor. Designs that will withstand  all history because they are inherently validated by reality. And there's only need to improve on their features.",
+            "cover": "/covers/movement.jpg",
+            "relatedSlugs": [
+              "terms-consent",
+              "information-architecture"
+            ]
+          },
+          {
+            "slug": "design-operations",
+            "title": "Ordering of Tasks as a foudation",
+            "lede": "Everything has a procedure, an order or operations, a means to create consistent results.",
+            "body": "Rules don't exist to be strictly followed. Well some do. But, knowing how to push the limits on the rules is where I stress test my knowledge, application, and effectiveness.",
+            "cover": "/covers/model.jpg",
+            "relatedSlugs": [
+              "design-ops",
+              "shipping-outcomes"
+            ]
+          },
+          {
+            "slug": "information-architecture",
+            "title": "Behaviors and Thoughts Follow Each Other",
+            "lede": "Open mindedness is necessary to really find a solution worth a purposed effort.",
+            "body": "Though I am rigid with my mental models to ground my actions in reality, like the hammer, it gets feature updates every once in a while.",
+            "cover": "/work/ia.png",
+            "relatedSlugs": [
+              "information-architecture",
+              "org-visibility",
+              "opportunity-mapping"
+            ]
+          },
+          {
+            "slug": "industrial-systems",
+            "title": "Structural Sensibility",
+            "lede": "Thnking in Systems and the Big Picture",
+            "body": "A bridge is needed between procedural order, a willingness to bend rules strategically, and building something feasible. Systematic models are a steering mechanism to navigate ambiguity and engineer predictable results to then cross that bridge with confidence.",
+            "cover": "/covers/minerals.jpg",
+            "relatedSlugs": [
+              "mine-accounting",
+              "total-rewards",
+              "order-management"
+            ]
+          },
+          {
+            "slug": "learning-environments",
+            "title": "Environments for Experimentation",
+            "lede": "Getting it Out of the Lab and in to Reality",
+            "body": "I don't wait for perfection as perfection is a moving target. Instead, I build the environment, push the code, harvest the feedback, and let reality shape the next phase of adjustments.",
+            "cover": "/covers/labs.jpg",
+            "relatedSlugs": [
+              "virtual-labs"
+            ]
+          }
+        ],
+        "routes": {
+          "home": {
+            "has_my_vibe_section": true,
+            "has_methodology_section": true
+          },
+          "work": {
+            "heading": "Case studies and artifacts.",
+            "lede": "Expand any card to open the HTML study, live deployment, Figma board, or prototype in place."
+          },
+          "about": {
+            "heading": "About",
+            "has_philosophy": true,
+            "has_timeline": true
+          },
+          "interests": {
+            "heading": "Insatiable Curiosity",
+            "section_label": "Talents",
+            "has_interests": true
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "portfoprod",
+          "path": "data/source/portfoprod-content.json",
+          "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+          "slug": "site"
+        }
+      ],
+      "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
+      "flags": [],
+      "manual": {},
+      "source_values": {}
+    },
+    {
+      "id": "portfoprod.total-rewards",
+      "kind": "portfolio",
+      "parent_id": "portfoprod",
+      "indexable": true,
+      "recommendation": "Core",
+      "title": "Employee Total Rewards",
+      "title_source": "portfoprod src/data/work.ts",
+      "description": "A human-resources tool deployed to explain benefits to existing employees and attract potential talent.",
+      "purpose": "A human-resources tool deployed to explain benefits to existing employees and attract potential talent.",
+      "functional_keywords": [
+        {
+          "term": "HR",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Fin-Tech",
+          "basis": "portfoprod"
+        },
+        {
+          "term": "Cross-Department",
+          "basis": "portfoprod"
+        }
+      ],
+      "functional_keywords_note": "",
+      "keywords": [
+        "HR",
+        "Fin-Tech",
+        "Cross-Department",
+        "Talent acquisition and retention",
+        "Methodology",
+        "SSO Login Info",
+        "Candidate Information",
+        "Candidate Statement",
+        "Annual Total Rewards",
+        "Total Cash",
+        "Employee Benefits",
+        "Retirement",
+        "Total Rewards Estimate",
+        "Calculate Statement",
+        "Benefits Family Tier",
+        "Pay Grade",
+        "Base Pay",
+        "dashboard"
+      ],
+      "skills": [
+        "HR",
+        "Fin-Tech",
+        "Cross-Department"
+      ],
+      "skills_note": "",
+      "contribution_note": "",
+      "employer": {
+        "status": "named",
+        "employer": "Freeport-McMoRan",
+        "position": null,
+        "position_basis": "portfoprod src/data/work.ts lists company only",
+        "evidence": "portfoprod work card M5 (total-rewards)",
+        "sources": [
+          "portfoprod src/data/work.ts"
+        ],
+        "refs": []
+      },
+      "experience_evidence": "Freeport-McMoRan (2023): Talent acquisition and retention. A human-resources tool deployed to explain benefits to existing employees and attract potential talent.",
+      "dates": {
+        "display": "2023",
+        "source_field": "portfoprod.work.year"
+      },
+      "resume_sections": [
+        "Experience"
+      ],
+      "summary_use": "",
+      "family": "Methodology",
+      "why": "Portfolio methodology (M5): Talent acquisition and retention.",
+      "confidence": "high",
+      "note": "Image text (rewards.png): Header \"SSO Login Info\" / \"SSO title info\"; tabs \"Candidate Information\" and \"Candidate Statement\"; form fields Requisition Number, Last Name, First Name, Position Title, Location, Base Pay, Pay Grade, Shift Length, Benefits Family Tier; right panel \"Annual Total Rewards\" pie chart with Total Cash, Employee Benefits, Retirement, and Total Rewards Estimate; buttons \"Reset Fields\" and \"Calculate Statement\".",
+      "repository": null,
+      "deployment": {
+        "status": "Live",
+        "live_url": "https://uxapex.com/portfolio/work/total-rewards",
+        "links": [
+          {
+            "url": "https://uxapex.com/portfolio/work/total-rewards",
+            "status": "live",
+            "title": "Employee Total Rewards",
+            "vercel_project": "portfoprod"
+          },
+          {
+            "url": "https://www.figma.com/board/aJJIGQFHG8pfJylWCVZZA7/Freeport-HR-Total-Rewards?node-id=0-1",
+            "status": "figma",
+            "title": "Information Architecture - UI",
+            "vercel_project": null
+          }
+        ],
+        "vercel_projects": [
+          {
+            "p": "portfoprod",
+            "st": "READY"
+          }
+        ],
+        "router_path": "/portfolio/work/total-rewards",
+        "old_homepage": null
+      },
+      "supporting_evidence": [
+        "src/data/work.ts",
+        "public/work/rewards.png"
+      ],
+      "image": {
+        "src": "/evidence/portfoprod--total-rewards.png",
+        "file": "portfoprod--total-rewards.png",
+        "source_path": "portfoprod-images/portfoprod--total-rewards.png",
+        "sha256": "c600b1b59c8acf318ce6aece908bd1013284d1c68e060196f833b388342ec58d",
+        "alt": "Employee Total Rewards — Talent acquisition and retention (Freeport-McMoRan)",
+        "width": 1499,
+        "height": 956,
+        "captured_url": "https://uxapex.com/portfolio/work/total-rewards",
+        "status": "captured",
+        "captured": null
+      },
+      "images": [
+        {
+          "src": "/evidence/portfoprod--total-rewards.png",
+          "file": "portfoprod--total-rewards.png",
+          "source_path": "portfoprod-images/portfoprod--total-rewards.png",
+          "sha256": "c600b1b59c8acf318ce6aece908bd1013284d1c68e060196f833b388342ec58d",
+          "alt": "Employee Total Rewards — Talent acquisition and retention (Freeport-McMoRan)",
+          "width": 1499,
+          "height": 956,
+          "captured_url": "https://uxapex.com/portfolio/work/total-rewards",
+          "status": "captured",
+          "captured": null
+        }
+      ],
+      "sources": [
+        {
+          "type": "portfoprod",
+          "path": "data/source/portfoprod-content.json",
+          "commit_sha": "cb97f1b7b6d279a9c2a3105866f7c73324ed3f1d",
+          "slug": "total-rewards"
+        }
+      ],
+      "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
+      "flags": [],
       "manual": {},
       "source_values": {}
     },
@@ -11304,6 +12499,31 @@
         "missing: dates"
       ],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "ai-discovery",
+          "index": "04",
+          "title": "Modernizing Brand Discovery",
+          "subtitle": "How discovery is evolving",
+          "company": "Industry",
+          "year": "2026",
+          "kind": "case-study",
+          "outcome": "Products and digital experiences are being left out of discovery as people search through LLMs. Those who adapt will hold a longer competitive gain than those who delay.",
+          "tags": [
+            "AI Strategy",
+            "Discovery",
+            "LLM"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/ai-discovery",
+          "embeds": [
+            {
+              "label": "Implementation Strategy",
+              "url": "https://www.uxapex.com/discovery",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     },
     {
@@ -11704,6 +12924,31 @@
       "last_checked": "Nov 9, 2026, about 10:15 AM MST (America/Phoenix)",
       "flags": [],
       "manual": {},
+      "portfolio_cards": [
+        {
+          "slug": "virtual-labs",
+          "index": "01",
+          "title": "Zero to One Product Delivery",
+          "subtitle": "Virtual labs for online learning",
+          "company": "Glynlyon · Odysseyware",
+          "year": "2014 – 2016",
+          "kind": "case-study",
+          "outcome": "Led design and prototyping for a Virtual Labs environment that translated physical science classrooms into scalable digital experiences across twenty high-fidelity labs.",
+          "tags": [
+            "Ed-Tech",
+            "Product Design",
+            "LMS"
+          ],
+          "portfolio_url": "https://uxapex.com/portfolio/work/virtual-labs",
+          "embeds": [
+            {
+              "label": "Case study",
+              "url": "https://www.uxapex.com/vlabs",
+              "kind": "html"
+            }
+          ]
+        }
+      ],
       "source_values": {}
     }
   ]

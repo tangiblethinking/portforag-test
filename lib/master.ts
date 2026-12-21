@@ -28,7 +28,11 @@ export function getMaster(): Master {
   if (!M) M = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/master.json"), "utf8")) as Master;
   return M;
 }
-export const enabledRecords = () => getMaster().records.filter((r) => r.indexable);
+export const enabledRecords = () => {
+  const recs = getMaster().records;
+  const byId = new Map(recs.map((r) => [r.id, r]));
+  return recs.filter((r) => r.indexable).filter((r) => !r.parent_id || (byId.get(r.parent_id)?.indexable ?? false));
+};
 export const enabledIds = () => new Set(enabledRecords().map((r) => r.id));
 
 /** Canonical id for a record id or a legacy runtime id (old project ids / recent-*), or null if unknown. */
@@ -55,7 +59,7 @@ export function recordToCard(r: MasterRecord): ProjectCardData {
 }
 
 /** Every enabled record as a card (chat results resolve ids against this). */
-export const enabledCards = () => enabledRecords().map(recordToCard);
+export const enabledCards = () => enabledRecords().filter((r) => r.kind !== "portfolio-site").map(recordToCard);
 
 export function resumeCard(): ProjectCardData | null {
   const r = getMaster().records.find((x) => x.id === "resume");

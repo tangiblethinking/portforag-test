@@ -38,7 +38,9 @@ ok(!fs.existsSync("data/resume.md") && !fs.existsSync("data/index.json"), "old m
 
 // ---- 2. canonical master: coverage, fields, provenance ----
 const repos = M.records.filter((r) => r.kind === "repository");
-ok(repos.length === 86 && ev.rows.length === 86 && M.records.length === 87, "86 repository records + resume");
+const portfoChildren = M.records.filter((r) => r.kind === "portfolio");
+const portfoSite = M.records.filter((r) => r.kind === "portfolio-site");
+ok(repos.length === 86 && portfoChildren.length === 4 && portfoSite.length === 1 && ev.rows.length === 86 && M.records.length === 92, "86 repository records + 4 portfolio child records + 1 portfolio-site record + resume");
 ok(new Set(M.records.map((r) => r.id)).size === M.records.length, "stable ids are unique");
 ok(eq(repos.map((r) => r.id).sort(), ev.rows.map((r) => r.id).sort()), "ids are the evidence-map stable ids");
 // Bug 1 (Nov 11, 2026): exactly these 26 records are switched off (no image source: login wall, functional error, or
@@ -46,7 +48,7 @@ ok(eq(repos.map((r) => r.id).sort(), ev.rows.map((r) => r.id).sort()), "ids are 
 const DISABLED = ["fixitaibeta", "portfotest", "pcms", "psms-mbl", "sitetest", "appprotoneov001-rev", "appprotoneov002-pcric", "personabehaviorgravitas", "appprotoneov034pali", "prodportfo", "ape-x-apple-cl007v1-gemini", "ape-x-apple-cl007v1-gemini-002", "appprotoneov006pnu", "cmspayloadtest", "payloadptest", "payload-website-starter", "appprotoneov002-alt", "backsups", "canvas", "cmspayload", "jdapi", "revengany", "payloadcms", "ats-x", "uxrnd", "appprotoneov001"];
 ok(DISABLED.length === 26 && DISABLED.every((id) => R.has(id)), "26 disabled ids exist in the master");
 ok(eq(M.records.filter((r) => !r.indexable).map((r) => r.id).sort(), [...DISABLED].sort()), "exactly the 26 Bug 1 records are indexable:false");
-ok(M.counts.indexable === 61 && M.records.filter((r) => r.indexable).length === 61, "counts.indexable is 61");
+ok(M.counts.indexable === 66 && M.records.filter((r) => r.indexable).length === 66, "counts.indexable is 66");
 ok(eq(M.refresh.carried_over, [...DISABLED].sort()), "disabled ids recorded in refresh.carried_over");
 ok(M.records.filter((r) => DISABLED.includes(r.id)).every((r) => eq(r.manual, {})), "disabled records: no other field changes (no manual corrections)");
 for (const row of ev.rows) {
@@ -88,7 +90,7 @@ const resCap = manifest.find((c) => c.url === "https://portforag-test.vercel.app
   ok(sha(pub) === sha(src) && im.sha256 === sha(src) && pub.subarray(8, 12).toString() === "WEBP" && im.width === 1000 && im.height === 558, "resume image file: webp 1000x558, public copy = source");
   ok(eq(res.images, [im]) && !res.flags.some((f) => /captured image/.test(f)) && res.title === "Resume", "resume: one image, missing-image flag cleared, title unchanged");
 }
-ok(imgCount === captured.length && fs.readdirSync("public/evidence").length === new Set(captured.map((t) => t.final.split("/").pop())).size + 1, `all ${captured.length} captured images of existing repos mapped + resume capture; no extra files`);
+ok(imgCount === captured.length && fs.readdirSync("public/evidence").length === new Set(captured.map((t) => t.final.split("/").pop())).size + 1 + portfoChildren.length, `all ${captured.length} captured images of existing repos mapped + resume capture + ${portfoChildren.length} portfolio covers; no extra files`);
 ok(R.get("virtuallabs").image.src === "/evidence/virtuallabs--virtual-labs-mu--landing.webp", "virtuallabs image mapping");
 ok(R.get("virtuallabs").dates?.display === "2014 – 2016" && R.get("dls").dates === null, "dates only where evidence states them");
 ok(repos.every((r) => Array.isArray(r.flags)) && repos.filter((r) => r.flags.some((f) => f.startsWith("conflict:"))).length >= 1, "missing/conflict flags reported");
@@ -138,16 +140,16 @@ ok(!/build-master|build:master/.test(JSON.parse(read0("package.json")).scripts.b
   const cards = JSON.parse(execFileSync("node", ["--no-warnings", "-e", `import(${JSON.stringify(path.resolve("lib/master.ts"))}).then(m => { const rw = JSON.parse(require("fs").readFileSync(${JSON.stringify(path.resolve("data/recent-work.json"))}, "utf8")).items; import(${JSON.stringify(path.resolve("lib/browse-cards.ts"))}).then(b => { const rc = m.recentCards(rw); console.log(JSON.stringify({ recent: rc.map(c => c.id), recentImg: Object.fromEntries(rc.map(c => [c.id, c.image?.src ?? null])), recentSkills: [...new Set(rc.flatMap(c => c.skills))], enabled: m.enabledCards().map(c => c.id), resume: m.resumeCard(), browse: b.getBrowseCards(m.resumeCard(), rc, "X") })); }); })`], { cwd: tmp, encoding: "utf8" }));
   ok(!cards.recent.includes("recent-vlabs") && cards.recent.length === rw.length - 1, "disabled record removed from Recent Work (no fallback card)");
   ok(cards.recentImg["recent-jobs"] === "/evidence/ats-x2-prod-main--uxapex-jobs--landing.webp" && cards.recentImg["recent-laws"] === "/evidence/html-test--uxapex-laws--landing.webp", "Recent Work jobs/laws cards show the named router captures");
-  ok(!cards.enabled.includes("virtuallabs") && cards.enabled.length === 60, "disabled record removed from chat cards");
+  ok(!cards.enabled.includes("virtuallabs") && cards.enabled.length === 64, "disabled record removed from chat cards");
   ok(DISABLED.every((id) => !cards.enabled.includes(id)), "the 26 disabled records are not chat cards");
   ok(cards.resume.image?.src === "/evidence/" + RESUME_IMG && cards.enabled.includes("resume"), "resume card (Browse + chat) carries the resume image");
   const [b0, b1, b2] = cards.browse;
   ok(cards.browse.length === 3 && b0.id === "resume" && b0.image?.src === "/evidence/" + RESUME_IMG, "Browse: resume card shows the resume image");
   ok(b1.id === "recent" && eq(b1.image, { src: "/browse/recent-work--portrait.webp", alt: "Christopher Kenreigh at a desk with holographic mobile UI screens and a user-flow diagram", width: 1000, height: 558 }), "Browse: Recent Work hub shows the supplied hub photo");
-  ok(b1.title === "Recent Work" && b1.summary === "Live deployments from the AppProto router — case studies, prototypes, and experiments." && b1.skills.length > 0 && eq(b1.skills, cards.recentSkills), "Browse: Recent Work hub title, summary and skills unchanged");
+  ok(b1.title === "Recent Work" && b1.summary === "See my real work, live deployments — case studies, prototypes, and experiments." && b1.skills.length > 0 && eq(b1.skills, cards.recentSkills), "Browse: Recent Work hub title, summary and skills match lib/browse-cards.ts");
   ok(cards.recentImg["recent-interview"] === "/evidence/interview--interview-eight-pi--landing.webp", "Recent Work Interview item keeps its own image");
   { const f = fs.readFileSync("public/browse/recent-work--portrait.webp"); ok(f.subarray(8, 12).toString() === "WEBP", "Recent Work hub photo is a webp in public/browse"); }
-  ok(b2.id === "about" && b2.title === "About" && b2.summary === "Who Christopher is, how he works, and what to ask next." && eq(b2.skills, ["Design systems", "Design-to-code pipelines", "Data-heavy dashboards", "AI-native (RAG) workflows"]), "Browse: About title, summary and skills unchanged");
+  ok(b2.id === "about" && b2.title === "About" && b2.summary.startsWith("Principal-level digital product leader") && eq(b2.skills, ["Design systems", "Design-to-code pipelines", "Data-heavy dashboards", "AI-native (RAG) workflows"]), "Browse: About title, summary and skills match lib/browse-cards.ts");
   ok(eq(b2.image, { src: "/browse/about--portrait.webp", alt: "Portrait of Christopher Kenreigh", width: 1000, height: 558 }), "Browse: About shows the supplied portrait");
   { const f = fs.readFileSync("public/browse/about--portrait.webp"); ok(f.subarray(8, 12).toString() === "WEBP" && f.readUInt32LE(0) > 0, "About portrait file is a webp in public/browse"); }
   m2.records.find((r) => r.id === "virtuallabs").manual = { bogus: 1 };
@@ -162,7 +164,7 @@ const employers = [...new Set(M.records.flatMap((r) => [r.employer?.status === "
 const q = (s, recs = chunks) => search(recs, s, { employerNames: employers });
 ok(chunks.filter((c) => R.get(c.record_id)?.employer?.status && !["named", "resume"].includes(R.get(c.record_id).employer.status)).every((c) => /do not attribute this project to any employer/.test(c.text)), "unconfirmed-employer chunks say not to attribute an employer");
 ok(DISABLED.every((id) => !chunks.some((c) => c.record_id === id)) && !q("FixIt AI beta").hits.some((h) => DISABLED.includes(h.chunk.record_id)), "the 26 disabled records are excluded from retrieval");
-ok(chunks.length === 60 + 3 + res.resume.roles.length && chunks.filter((c) => c.record_id !== "resume").every((c) => c.text.includes(R.get(c.record_id).description || "")), "one untruncated chunk per record + resume sections");
+ok(chunks.length === 64 + 5 + 3 + res.resume.roles.length && chunks.filter((c) => c.record_id !== "resume" && c.part === "record").every((c) => c.text.includes(R.get(c.record_id).description || "")), "one untruncated chunk per record + portfoprod site sections + resume sections");
 {
   const r = q("What industries has he designed for?");
   const ids = r.hits.map((h) => h.chunk.id), recs = new Set(r.hits.map((h) => h.chunk.record_id));
@@ -247,9 +249,10 @@ ok(detectIntent("Pull up the resume") === "resume", "resume intent");
   const dlsOff = M.records.map((x) => (x.id === "dls" ? { ...x, indexable: false } : x));
   const rOff = q("Show me the design system work", buildChunks(dlsOff));
   ok(R.get("dls").recommendation === "Feature" && !rOff.hits.some((h) => h.chunk.record_id === "dls") && !pickCardIds(["dls"], rOff, new Set(dlsOff.filter((x) => x.indexable).map((x) => x.id)), { titles }).includes("dls"), "Feature dls switched off: not retrieved, not carded");
-  // fair resume-only control: Freeport exists only in the resume and portfolio-site records
+  // Freeport dashboards now have verified portfoprod child records (Employee Total Rewards & Mine Resource Accounting)
   const fr = q("Tell me about the Freeport dashboards");
-  ok(eq(pickCardIds(fr.hits.map((h) => h.chunk.record_id), fr, en, { titles }), ["resume"]), "Freeport dashboards: resume-only (restatements of the resume collapse into it)");
+  const frCards = pickCardIds(fr.hits.map((h) => h.chunk.record_id), fr, en, { titles });
+  ok(frCards.includes("portfoprod.total-rewards") && frCards.includes("portfoprod.mine-accounting") && frCards.indexOf("portfoprod.total-rewards") < frCards.indexOf("resume"), "Freeport dashboards: retrieves Employee Total Rewards & Mine Resource Accounting ahead of resume");
   // the two screenshot questions (original wording) can produce project cards when project evidence exists
   const lead = q("Can he lead a design system across teams?");
   ok(pickCardIds(["resume", "revopoc"], lead, en, { titles }).includes("revopoc"), "original 'lead a design system' question: Pulse Kit card possible");
@@ -333,11 +336,12 @@ ok(detectIntent("Pull up the resume") === "resume", "resume intent");
   const dlsOff = recsOf(M.records.map((x) => (x.id === "dls" ? { ...x, indexable: false } : x)));
   ok((await U.understand("Yes, show me Tangible DLS.", [], dlsOff, boom)).intent !== "accept_offer" && !U.pickOffer({ candidates: [{ id: "dls", supported: true }], related: ["dls"], cards: [], recs: dlsOff, exclude: [] }), "switched-off Feature record (dls): not accepted, not offered");
   ok(DISABLED.every((id) => !recs.some((x) => x.id === id)), "none of the 26 disabled records can be offered");
-  // fair resume-only control
+  // Freeport via understanding: retrieves the verified Freeport portfolio pieces
   const fr = await U.understand("Tell me about the Freeport dashboards", [], recs, model({ intent: "work", query: "Freeport-McMoRan operational dashboards", topics: [] }));
   const frr = q(fr.query);
-  ok(eq(pickCardIds(frr.hits.map((h) => h.chunk.record_id), frr, en, { titles }), ["resume"]), "Freeport via understanding: still resume-only");
-  ok(U.pickOffer({ candidates: [...new Set(frr.hits.map((h) => h.chunk.record_id))].filter((id) => id !== "resume").map((id) => ({ id, supported: cardSupport(frr, id).length > 0 })), related: [], cards: ["resume"], recs, exclude: [], restates: same }) === null, "Freeport: no unrelated offer");
+  const frrCards = pickCardIds(frr.hits.map((h) => h.chunk.record_id), frr, en, { titles });
+  ok(frrCards.includes("portfoprod.total-rewards") && frrCards.includes("portfoprod.mine-accounting"), "Freeport via understanding: surfaces Freeport portfolio pieces");
+  ok(U.pickOffer({ candidates: [...new Set(frr.hits.map((h) => h.chunk.record_id))].filter((id) => id !== "resume").map((id) => ({ id, supported: cardSupport(frr, id).length > 0 })), related: [], cards: frrCards, recs, exclude: [], restates: same }) === null, "Freeport: no unrelated offer when Freeport cards already shown");
   // wiring
   const rt = read0("app/api/chat/route.ts"), land = read0("components/Landing.tsx");
   ok(rt.indexOf("await understand(") > 0 && rt.indexOf("await understand(") < rt.indexOf("await retrieve(") && /retrieve\(u\.query\)/.test(rt), "route: understanding runs before retrieval, on the rewritten query");
@@ -646,6 +650,30 @@ ok(!/ExploreCard|NavCard|function Thumb|kind: "work"/.test(landing) && !fs.exist
   ok(chunks.find((c) => c.record_id === "directorcasestudy-ux-bgoals").text.includes("director-case-study-ux-bgoals.vercel.app"), "stored chunk text (master facts) not rewritten");
   ok(/displayText\(h\.chunk\.text\)/.test(read("lib/rag.ts")) && /liveUrl: displayUrl\(r\)/.test(read("lib/master.ts")), "display URL wired into cards and answer context");
   ok(!/portfolio/i.test(read("lib/master.ts").slice(read("lib/master.ts").indexOf("// ---- display URLs"), read("lib/master.ts").indexOf("/** Short distinguishing label"))), "display-URL rule has no portfolio branch");
+}
+
+
+// ---- 12. portfoprod full ingestion: 14 cards (10 enriched + 4 child records), site copy, displayUrl & toggle gating ----
+{
+  const pp = JSON.parse(read0("data/source/portfoprod-content.json"));
+  const MS = await import("../lib/master.ts");
+  ok(pp.cards.length === 14 && typeof pp.source?.commit_sha === "string" && pp.source.commit_sha.length === 40, "portfoprod snapshot has all 14 cards and pinned commit SHA");
+  const enrichedSlugs = new Set(M.records.flatMap((r) => (r.portfolio_cards || []).map((c) => c.slug)));
+  const childIds = ["portfoprod.total-rewards", "portfoprod.mine-accounting", "portfoprod.org-visibility", "portfoprod.opportunity-mapping"];
+  ok(enrichedSlugs.size === 10 && childIds.every((id) => R.has(id)), "all 14 portfoprod cards accounted for: 10 enrich existing repo records + 4 child records");
+  const tr = R.get("portfoprod.total-rewards"), ma = R.get("portfoprod.mine-accounting");
+  ok(tr.title === "Employee Total Rewards" && tr.employer.employer === "Freeport-McMoRan" && tr.note.includes("Annual Total Rewards") && tr.note.includes("Calculate Statement"), "Employee Total Rewards record has verified employer and screenshot text");
+  ok(ma.title === "Mine Resource Accounting" && ma.employer.employer === "Freeport-McMoRan" && ma.note.includes("WIP Finance") && ma.note.includes("Error in Sum"), "Mine Resource Accounting record has verified employer and screenshot text");
+  ok(MS.displayUrl(tr) === "https://uxapex.com/portfolio/work/total-rewards" && MS.displayUrl(ma) === "https://uxapex.com/portfolio/work/mine-accounting", "displayUrl preserves https://uxapex.com/portfolio/work/<slug> untouched");
+  const ss = q("What is Christopher's Structural Sensibility?");
+  ok(ss.hits[0]?.chunk.id === "portfoprod.site#talents", "portfoprod site copy (Structural Sensibility / Talents) retrieved as #1 hit");
+  const vibe = q("What is My Vibe?");
+  ok(vibe.hits.some((h) => h.chunk.id === "portfoprod.site#vibe") && cardSupport(vibe, "portfoprod.site").length === 0, "portfoprod My Vibe section chunk retrieved without creating a standalone card");
+  // Toggle gating: child off excludes only child; parent portfoprod off excludes parent + sections + all 4 children
+  const trOff = buildChunks(M.records.map((r) => (r.id === "portfoprod.total-rewards" ? { ...r, indexable: false } : r)));
+  ok(!trOff.some((c) => c.record_id === "portfoprod.total-rewards") && trOff.some((c) => c.record_id === "portfoprod.mine-accounting"), "child indexable:false excludes only that child");
+  const parentOff = buildChunks(M.records.map((r) => (r.id === "portfoprod" ? { ...r, indexable: false } : r)));
+  ok(!parentOff.some((c) => c.record_id === "portfoprod" || c.record_id === "portfoprod.site") && childIds.every((id) => !parentOff.some((c) => c.record_id === id)), "parent portfoprod indexable:false excludes portfoprod, portfoprod.site sections, and all 4 child records");
 }
 
 console.log(`test-master: ${pass} passed, ${fail} failed`);

@@ -3,6 +3,8 @@ import crypto from "node:crypto";
 
 export const MAP = "data/source/evidence-map/index.html";
 export const IMG_DIR = "data/source/evidence-map/src/images";
+export const PORTFOPROD = "data/source/portfoprod-content.json";
+export const PORTFOPROD_IMG_DIR = "data/source/portfoprod-images";
 export const RESUME = "public/resume.html";
 /** Live URL of the supplied resume; its capture (if any) is registered in the images manifest under this URL. */
 export const RESUME_URL = "https://portforag-test.vercel.app/resume.html";
@@ -15,9 +17,11 @@ export const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 /**
  * Pure master build. Inputs are file contents; imageInfo(file) returns {sha256,width,height} for a capture present
  * in the repo, or null. captures: the images manifest entries (src/images/manifest.json); only the resume capture
- * (url === RESUME_URL) is read from it. Returns { doc, usedImages } — the caller writes data/master.json and copies used images.
+ * (url === RESUME_URL) is read from it. portfoprod: optional extracted portfoprod-content.json object.
+ * routerRewrites: optional rewrites array from data/appproto-vercel.json to resolve uxapex.com/<path> embeds.
+ * Returns { doc, usedImages } — the caller writes data/master.json and copies used images.
  */
-export function buildMaster({ mapHtml, resumeHtml, runtimeProjects, recentItems, prev, imageInfo, captures = [] }) {
+export function buildMaster({ mapHtml, resumeHtml, runtimeProjects, recentItems, prev, imageInfo, captures = [], portfoprod = null, routerRewrites = [] }) {
 // ---------- evidence map ----------
 const block = mapHtml.match(/<script type="application\/json" id="evidence-data">([\s\S]*?)<\/script>/);
 if (!block) throw new Error("evidence-data block not found in " + MAP);
@@ -54,6 +58,7 @@ const prevById = new Map((prev?.records || []).map((r) => [r.id, r]));
 // ---------- helpers ----------
 const DATE_RE = /((?:\d{2}\/)?(?:19|20)\d{2}\s*[–-]\s*(?:(?:\d{2}\/)?(?:19|20)\d{2}|Present))/;
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const normUrl = (u) => String(u || "").trim().replace(/^http:\/\//i, "https://").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
 const usedImages = new Set();
 function imageFor(entryUrl, th) {
   const file = th.final.split("/").pop();
@@ -121,6 +126,186 @@ for (const r of ev.rows) {
     flags,
     manual: {},
   });
+}
+
+// ---------- portfoprod content enrichment + child records ----------
+if (portfoprod && Array.isArray(portfoprod.cards)) {
+  const byNamePre = new Map(records.filter((r) => r.repository).map((r) => [r.repository.name.toLowerCase(), r]));
+  const recByUrl = new Map();
+  for (const r of records) {
+    if (r.deployment.live_url) recByUrl.set(normUrl(r.deployment.live_url), r);
+    for (const l of r.deployment.links) recByUrl.set(normUrl(l.url), r);
+  }
+  for (const [u, t] of Object.entries(thumbs)) {
+    const rec = byNamePre.get(String(t.repo || "").toLowerCase());
+    if (!rec) continue;
+    if (!recByUrl.has(normUrl(u))) recByUrl.set(normUrl(u), rec);
+    for (const a of t.aliases || []) if (!recByUrl.has(normUrl(a))) recByUrl.set(normUrl(a), rec);
+  }
+  const rewriteDest = new Map();
+  for (const rw of routerRewrites || []) {
+    const src = String(rw.source || "").replace(/\/+$/, "");
+    if (!src || /[:*()]/.test(src) || !/^https?:\/\//i.test(rw.destination || "")) continue;
+    rewriteDest.set(src.toLowerCase(), normUrl(rw.destination));
+  }
+  const matchEmbedRecord = (url) => {
+    const u = normUrl(url);
+    if (recByUrl.has(u)) return recByUrl.get(u);
+    const m = u.match(/^https:\/\/(?:www\.)?uxapex\.com(\/[^/?#]+)$/);
+    if (m && rewriteDest.has(m[1])) return recByUrl.get(rewriteDest.get(m[1])) || null;
+    return null;
+  };
+
+  if (portfoprod.site) {
+    records.push({
+      id: "portfoprod.site",
+      kind: "portfolio-site",
+      parent_id: "portfoprod",
+      indexable: true,
+      recommendation: "Supporting",
+      title: "Portfolio Site Copy (About, Philosophy, Talents & My Vibe)",
+      title_source: "portfoprod site sections",
+      description: portfoprod.site.profile?.summary || null,
+      purpose: portfoprod.site.profile?.lede || null,
+      functional_keywords: [],
+      functional_keywords_note: "",
+      keywords: ["About", "Philosophy", "Career Timeline", "Talents", "Insatiable Curiosity", "Structural Sensibility", "My Vibe", "Lead", "Build", "Ship"],
+      skills: [],
+      skills_note: "",
+      contribution_note: "",
+      employer: null,
+      experience_evidence: "",
+      dates: null,
+      resume_sections: ["Summary", "Experience"],
+      summary_use: "",
+      family: "Portfolio site copy",
+      why: "Site copy from uxapex.com/portfolio (About, Philosophy, Timeline, Talents / Insatiable Curiosity, My Vibe, Metrics) for RAG retrieval only (no standalone card).",
+      confidence: "high",
+      note: "",
+      repository: null,
+      deployment: { status: null, live_url: null, links: [], vercel_projects: [], router_path: null, old_homepage: null },
+      supporting_evidence: ["src/data/profile.ts", "src/data/interests.ts", "src/routes/index.tsx", "src/routes/about.tsx", "src/routes/interests.tsx"],
+      image: null,
+      images: [],
+      portfolio_site: portfoprod.site,
+      sources: [{ type: "portfoprod", path: PORTFOPROD, commit_sha: portfoprod.source?.commit_sha || null, slug: "site" }],
+      last_checked: MAP_CHECKED,
+      flags: [],
+      manual: {},
+    });
+  }
+
+  for (const card of portfoprod.cards) {
+    const matched = [];
+    for (const emb of card.embeds || []) {
+      const rec = matchEmbedRecord(emb.url);
+      if (rec && !matched.some((x) => x.id === rec.id)) matched.push(rec);
+    }
+    if (matched.length) {
+      const cardMeta = {
+        slug: card.slug,
+        index: card.index,
+        title: card.title,
+        subtitle: card.subtitle,
+        company: card.company,
+        year: card.year,
+        kind: card.kind,
+        outcome: card.outcome,
+        tags: card.tags || [],
+        portfolio_url: card.portfolio_url,
+        embeds: (card.embeds || []).map((e) => ({ label: e.label, url: e.url, kind: e.kind })),
+      };
+      for (const rec of matched) {
+        if (!rec.portfolio_cards) rec.portfolio_cards = [];
+        rec.portfolio_cards.push(cardMeta);
+      }
+      continue;
+    }
+
+    // Portfolio-only card with no matching repo record -> child record under portfoprod
+    // portfoprod src/data/work.ts records company only (no per-project title)
+    let cardImage = null;
+    if (card.cover_image?.file) {
+      const info = imageInfo(card.cover_image.file);
+      if (info) {
+        usedImages.add(card.cover_image.file);
+        cardImage = {
+          src: `/evidence/${card.cover_image.file}`,
+          file: card.cover_image.file,
+          source_path: `portfoprod-images/${card.cover_image.file}`,
+          sha256: info.sha256,
+          alt: card.cover_image.alt || card.title,
+          width: info.width,
+          height: info.height,
+          captured_url: card.portfolio_url,
+          status: "captured",
+          captured: null,
+        };
+      }
+    }
+    const kwSet = new Set([
+      ...(card.tags || []),
+      card.subtitle,
+      card.kind === "methodology" ? "Methodology" : "Case study",
+      ...(card.image_text?.keywords || []),
+    ].filter(Boolean));
+    const embedLinks = [
+      { url: card.portfolio_url, status: "live", title: card.title, vercel_project: "portfoprod" },
+      ...(card.embeds || [])
+        .filter((e) => /^https?:\/\//i.test(e.url))
+        .map((e) => ({ url: e.url, status: e.kind, title: e.label, vercel_project: null })),
+    ];
+    records.push({
+      id: `portfoprod.${card.slug}`,
+      kind: "portfolio",
+      parent_id: "portfoprod",
+      indexable: true,
+      recommendation: "Core",
+      title: card.title,
+      title_source: "portfoprod src/data/work.ts",
+      description: card.outcome,
+      purpose: card.outcome,
+      functional_keywords: (card.tags || []).map((t) => ({ term: t, basis: "portfoprod" })),
+      functional_keywords_note: "",
+      keywords: [...kwSet],
+      skills: [...(card.tags || [])],
+      skills_note: "",
+      contribution_note: "",
+      employer: {
+        status: "named",
+        employer: card.company,
+        position: null,
+        position_basis: "portfoprod src/data/work.ts lists company only",
+        evidence: `portfoprod work card ${card.index} (${card.slug})`,
+        sources: ["portfoprod src/data/work.ts"],
+        refs: [],
+      },
+      experience_evidence: `${card.company} (${card.year}): ${card.subtitle}. ${card.outcome}`,
+      dates: card.year ? { display: card.year, source_field: "portfoprod.work.year" } : null,
+      resume_sections: ["Experience"],
+      summary_use: "",
+      family: card.kind === "methodology" ? "Methodology" : "Case studies",
+      why: `Portfolio ${card.kind} (${card.index}): ${card.subtitle}.`,
+      confidence: "high",
+      note: card.image_text?.text || "",
+      repository: null,
+      deployment: {
+        status: "Live",
+        live_url: card.portfolio_url,
+        links: embedLinks,
+        vercel_projects: [{ p: "portfoprod", st: "READY" }],
+        router_path: `/portfolio/work/${card.slug}`,
+        old_homepage: null,
+      },
+      supporting_evidence: ["src/data/work.ts", ...(card.image_text?.source_file ? [card.image_text.source_file] : [])],
+      image: cardImage,
+      images: cardImage ? [cardImage] : [],
+      sources: [{ type: "portfoprod", path: PORTFOPROD, commit_sha: portfoprod.source?.commit_sha || null, slug: card.slug }],
+      last_checked: MAP_CHECKED,
+      flags: [],
+      manual: {},
+    });
+  }
 }
 
 // ---------- resume record ----------
@@ -230,6 +415,8 @@ const recent = recentItems.map((it) => {
 });
 
 records.sort((a, b) => (a.kind === "resume" ? -1 : b.kind === "resume" ? 1 : a.id.localeCompare(b.id)));
+const byIdFinal = new Map(records.map((r) => [r.id, r]));
+const effectiveIndexable = (r) => r.indexable && (!r.parent_id || (byIdFinal.get(r.parent_id)?.indexable ?? false));
 const doc = {
   format: "portfolio-master",
   format_version: "1.0.0",
@@ -238,8 +425,16 @@ const doc = {
   sources: {
     evidence_map: { path: MAP, sha256: sha(mapHtml), format_version: ev.format_version, generated: ev.generated, checked: MAP_CHECKED, rows: ev.rows.length, images_dir: IMG_DIR },
     resume: { path: RESUME, sha256: sha(resumeHtml) },
+    ...(portfoprod ? { portfoprod: { path: PORTFOPROD, sha256: sha(JSON.stringify(portfoprod)), commit_sha: portfoprod.source?.commit_sha || null, cards: portfoprod.cards.length } } : {}),
   },
-  counts: { records: records.length, repository: records.filter((r) => r.kind === "repository").length, resume: 1, images: usedImages.size, indexable: records.filter((r) => r.indexable).length },
+  counts: {
+    records: records.length,
+    repository: records.filter((r) => r.kind === "repository").length,
+    portfolio: records.filter((r) => r.kind === "portfolio").length,
+    resume: 1,
+    images: usedImages.size,
+    indexable: records.filter(effectiveIndexable).length,
+  },
   refresh: { carried_over: [...carried].sort(), removed_since_last_build: removed },
   aliases,
   recent_work: recent,
