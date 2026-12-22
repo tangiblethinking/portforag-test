@@ -149,6 +149,9 @@ ok(!/build-master|build:master/.test(JSON.parse(read0("package.json")).scripts.b
   ok(b1.title === "Recent Work" && b1.summary === "See my real work, live deployments — case studies, prototypes, and experiments." && b1.skills.length > 0 && eq(b1.skills, cards.recentSkills), "Browse: Recent Work hub title, summary and skills match lib/browse-cards.ts");
   ok(cards.recentImg["recent-interview"] === "/evidence/interview--interview-eight-pi--landing.webp", "Recent Work Interview item keeps its own image");
   { const f = fs.readFileSync("public/browse/recent-work--portrait.webp"); ok(f.subarray(8, 12).toString() === "WEBP", "Recent Work hub photo is a webp in public/browse"); }
+  ok(cards.resume.company === "2014–Present" && b0.company === "2014–Present", "Browse + chat Resume chip = 2014–Present (never consultant/Gig)");
+  ok(b1.company === "Portfolio" && b2.company === "Background", "Browse chips: Recent Work = Portfolio, About = Background");
+  ok(cards.browse.every((c) => c.company !== "consultant/Gig" && c.company !== "X"), "no browse card shows the consultant/Gig fallback");
   ok(b2.id === "about" && b2.title === "About" && b2.summary.startsWith("Principal-level digital product leader") && eq(b2.skills, ["Design systems", "Design-to-code pipelines", "Data-heavy dashboards", "AI-native (RAG) workflows"]), "Browse: About title, summary and skills match lib/browse-cards.ts");
   ok(eq(b2.image, { src: "/browse/about--portrait.webp", alt: "Portrait of Christopher Kenreigh", width: 1000, height: 558 }), "Browse: About shows the supplied portrait");
   { const f = fs.readFileSync("public/browse/about--portrait.webp"); ok(f.subarray(8, 12).toString() === "WEBP" && f.readUInt32LE(0) > 0, "About portrait file is a webp in public/browse"); }
@@ -609,9 +612,11 @@ ok(detectIntent("Pull up the resume") === "resume", "resume intent");
 const read = (f) => fs.readFileSync(f, "utf8");
 const cards = read("components/ProjectCards.tsx"), landing = read("components/Landing.tsx"), page = read("app/page.tsx");
 const browse = read("lib/browse-cards.ts"), master = read("lib/master.ts"), rag = read("lib/rag.ts"), route = read("app/api/chat/route.ts");
-ok(/<iframe\s+src=\{RESUME_HTML\}[\s\S]*?sandbox="allow-popups allow-popups-to-escape-sandbox"[\s\S]*?flex-1/.test(landing) && /const RESUME_HTML = "\/resume\.html"/.test(landing), "resume sheet renders /resume.html in a sandboxed full-pane iframe");
+ok(!/RESUME_HTML|\/resume\.html/.test(landing) && /const RESUME_WORK_SHEET = pageCard\("resume-work-page", "Resume", "https:\/\/uxapex\.com\/portfolio\/work"\)/.test(landing) && /<PortfolioSheet card=\{pageSheet\} onClose=\{\(\) => setPageSheet\(null\)\} \/>/.test(landing), "Resume sheet is the full-width PortfolioSheet iframe of https://uxapex.com/portfolio/work");
+ok(/const ABOUT_PAGE_SHEET = pageCard\("about-page", "About", "https:\/\/uxapex\.com\/portfolio\/about"\)/.test(landing) && /about: \(\) => setPageSheet\(ABOUT_PAGE_SHEET\)/.test(landing) && !/const ABOUT = \{|ABOUT\.body/.test(landing), "About card opens https://uxapex.com/portfolio/about in the full-width PortfolioSheet (no plain-text About)");
+ok(/<PortfolioSheet card=\{portfolioOpen \? portfolio : null\}/.test(landing) && /recent: \(\) => push\(\{ kind: "recent", shown: PAGE \}\)/.test(landing), "header Portfolio still opens PortfolioSheet (uxapex.com/portfolio); Recent Work keeps its own sheet");
 ok(!/resumeMarkdown|mdLite|dangerouslySetInnerHTML/.test(landing + page), "old markdown resume path removed");
-ok(/resume: \(\) => push\(\{ kind: "resume" \}\)/.test(landing) && /if \(p\.id === "resume"\) \{\s*push\(\{ kind: "resume" \}\)/.test(landing), "Browse and chat Resume use the same open action");
+ok(/resume: \(\) => setPageSheet\(RESUME_WORK_SHEET\)/.test(landing) && /if \(p\.id === "resume"\) \{\s*setPageSheet\(RESUME_WORK_SHEET\)/.test(landing), "Browse and chat Resume use the same open action (portfolio/work sheet)");
 ok(/resumeCard\(\)/.test(page) && /enabledCards\(\)/.test(page) && /if \(resume\) cards\.push\(resume\)/.test(browse), "Browse resume card = master resume record = chat resume card");
 ok(!/projects\.json|(?<!retrieval-)index\.json|resume\.md|project-display\.json/.test(page + master + rag + route + browse + landing), "runtime reads only the master (no stale 20-project data)");
 ok(/filter\(\(r\) => r\.indexable\)/.test(master) && /buildChunks\(enabledRecords\(\)\)/.test(rag) && /pickCardIds\(cited, found, enabledIds\(\)/.test(route), "enabled-only retrieval and cards");
@@ -622,7 +627,7 @@ ok(/<h3[\s\S]*?<\/h3>\s*\{!!card\.skills\.length && <SkillsChip/.test(cards), "c
 const sheet = cards.slice(cards.indexOf("export function ProjectSheet"), cards.indexOf("export function PortfolioSheet"));
 ok(!/Open ↗|View live content|If the preview is blank|Sources|Screenshot|Live content/.test(sheet + landing), "no external/view-live buttons or helper sections");
 ok(/<Row k="Skills"><ul/.test(sheet) && /sandbox="allow-scripts allow-same-origin allow-popups allow-forms"/.test(sheet), "project sheet unchanged: skills list + iframe sandbox");
-ok((cards.match(/<iframe/g) || []).length === 2 && (landing.match(/<iframe/g) || []).length === 1, "iframes: ProjectSheet + PortfolioSheet + resume sheet only");
+ok((cards.match(/<iframe/g) || []).length === 2 && (landing.match(/<iframe/g) || []).length === 0, "iframes: ProjectSheet + PortfolioSheet only (About/Resume reuse PortfolioSheet)");
 ok(/<ProjectCardGrid cards=\{browse\}/.test(landing) && /<ProjectCardGrid cards=\{recent\.slice\(0, top\.shown\)\} onOpen=\{setSheet\} \/>/.test(landing) && /Load more/.test(landing), "Browse + Recent Work keep approved grid + Load more");
 ok(!/ExploreCard|NavCard|function Thumb|kind: "work"/.test(landing) && !fs.existsSync("components/Chat.tsx"), "no legacy card paths");
 

@@ -11,13 +11,9 @@ type Msg = { role: "user" | "model"; text: string; error?: boolean; suggestions?
 /** Chips from the API are { label, message } (a "Yes" chip sends a message naming the offered record); plain strings are both. */
 const toChips = (list: unknown): Chip[] =>
   (Array.isArray(list) ? list : []).flatMap((c) => (typeof c === "string" ? [{ label: c, message: c }] : c && typeof c.label === "string" && typeof c.message === "string" ? [{ label: c.label, message: c.message }] : []));
-type Frame =
-  | { kind: "resume" }
-  | { kind: "about" }
-  | { kind: "recent"; shown: number };
+type Frame = { kind: "recent"; shown: number };
 
 const PAGE = 3;
-const RESUME_HTML = "/resume.html";
 
 const CHIP_COUNT = 6;
 
@@ -41,21 +37,6 @@ function nextChipBatch(used: string[]): { batch: string[]; used: string[] } {
   return { batch, used: [...nextUsed, ...batch] };
 }
 
-const ABOUT = {
-  title: "About",
-  body: [
-    "Christopher Kenreigh operates at the intersection of complex enterprise software architecture and human-centered design, bringing over 11 years of professional expertise in shaping high-performance B2B applications and data-dense platforms. His career trajectory is defined by a rigorous methodology: transforming intricate, multi-dimensional operational workflows into streamlined, intuitive digital environments that empower thousands of active enterprise users. Rather than treating design as a superficial layer, Christopher approaches interface architecture as an integrated system, balancing deep information architecture with strict data security constraints and regulatory compliance across diverse industry sectors.",
-
-"Within design systems and governance, Christopher has repeatedly demonstrated the ability to turn fragmented component libraries into unified engines of scale. At Plexus Worldwide, he drove component reuse up from 60% to 90% through modular UI frameworks and automated design tokens. Similarly, at Siemens, his governance oversight spanned 5 concurrent enterprise engineering initiatives, successfully reducing frontend engineering rework by 40%. By connecting design systems directly to code repositories via automated pipelines, he bridges the persistent gap between creative intent and engineering execution, cutting release delivery latency by 35% across distributed teams.",
-
-"His technical capabilities extend seamlessly into high-stakes, mission-critical environments. At Freeport-MoMoRan, Christopher architected real-time operational simulation dashboards for heavy industrial software operating on microservices that supported over 1,000 operational nodes. Through on-site contextual inquiries and rapid prototyping, he boosted operational worker efficiency by 30%, while his executive storytelling frameworks successfully secured $2M in project funding from senior leadership. Similarly, at OpenTech Alliance, his data-driven redesign of kiosk user flows lifted task completion rates by 75% across thousands of active deployment units.",
-
-"Underpinning this execution is an unwavering commitment to accessibility and user-centric validation. From enforcing WCAG compliance across 100% of digital learning modules and legacy migrations at Glynlyon Inc. to elevating user satisfaction scores by 65%, Christopher maintains an uncompromising standard for digital inclusivity. Armed with a Bachelor of Arts in Information Design & Technology from The Art Institute of Phoenix and advanced certifications in Agile workflows and software analysis, Christopher represents a definitive hybrid of creative vision, systems engineering discipline, and strategic product leadership.",
-    
-    "Ask anything in the chat — resume, case studies, skills, or what he’s building now.",
-  ],
-};
-
 const LOAD: Record<string, string> = {
   resume: "Assembling the resume just for you!",
   plexus: "Pulling up Christopher’s latest work at Plexus…",
@@ -72,6 +53,11 @@ function guess(q: string) {
   if (/skill|design system/.test(s)) return LOAD.skills;
   return "Searching the projects…";
 }
+
+/** Minimal card data for PortfolioSheet (only title + liveUrl are used). */
+const pageCard = (id: string, title: string, liveUrl: string): ProjectCardData => ({ id, title, company: "", date: null, summary: null, skills: [], liveUrl, image: null });
+const ABOUT_PAGE_SHEET = pageCard("about-page", "About", "https://uxapex.com/portfolio/about");
+const RESUME_WORK_SHEET = pageCard("resume-work-page", "Resume", "https://uxapex.com/portfolio/work");
 
 export default function Landing({
   recent,
@@ -97,6 +83,8 @@ export default function Landing({
   const [sheet, setSheet] = useState<ProjectCardData | null>(null);
   // the traditional portfolio has its own sheet (title, close, site only — no details column)
   const [portfolioOpen, setPortfolioOpen] = useState(false);
+  // About / Resume browse cards open a portfolio page in the same full-width iframe sheet (no details column)
+  const [pageSheet, setPageSheet] = useState<ProjectCardData | null>(null);
   // titles offered in this conversation ("Would you like to know about …?"); sent back so used offers never return
   const [offered, setOffered] = useState<string[]>([]);
   const [menu, setMenu] = useState(false);
@@ -199,7 +187,7 @@ export default function Landing({
 
   function openProject(p: ProjectCardData) {
     if (p.id === "resume") {
-      push({ kind: "resume" });
+      setPageSheet(RESUME_WORK_SHEET);
       return;
     }
     if (portfolio && p.id === portfolio.id) {
@@ -249,9 +237,9 @@ export default function Landing({
   }
 
   const browseActions: Record<string, () => void> = {
-    resume: () => push({ kind: "resume" }),
+    resume: () => setPageSheet(RESUME_WORK_SHEET),
     recent: () => push({ kind: "recent", shown: PAGE }),
-    about: () => push({ kind: "about" }),
+    about: () => setPageSheet(ABOUT_PAGE_SHEET),
   };
 
   const composer = (
@@ -451,31 +439,8 @@ export default function Landing({
       {/* the same composer element in both modes (no remount on entering chat), outside the mode switch */}
       {composer}
 
-      <SheetShell
-        open={!!top}
-        title={top?.kind === "resume" ? "Resume" : top?.kind === "about" ? "About" : top?.kind === "recent" ? "Recent Work" : ""}
-        onClose={pop}
-      >
-        {top?.kind === "resume" ? (
-          // Supplied resume, served unchanged from public/resume.html; isolated so its styles stay its own.
-          <iframe
-            src={RESUME_HTML}
-            title="Resume"
-            sandbox="allow-popups allow-popups-to-escape-sandbox"
-            className="min-h-0 w-full flex-1 border-0 bg-white"
-          />
-        ) : (
+      <SheetShell open={!!top} title={top ? "Recent Work" : ""} onClose={pop}>
         <div className="min-h-0 flex-1 overflow-auto">
-          {top?.kind === "about" && (
-            <div className="mx-auto max-w-2xl space-y-4 p-6">
-              <h2 className="text-2xl font-semibold">{ABOUT.title}</h2>
-              {ABOUT.body.map((p) => (
-                <p key={p} className="leading-relaxed text-neutral-700 dark:text-neutral-300">
-                  {p}
-                </p>
-              ))}
-            </div>
-          )}
           {top?.kind === "recent" && (
             <div className="p-4 sm:p-6">
               <p className="mb-4 text-sm text-neutral-500">
@@ -504,11 +469,11 @@ export default function Landing({
             </div>
           )}
         </div>
-        )}
       </SheetShell>
 
       <ProjectSheet card={sheet} onClose={() => setSheet(null)} />
       <PortfolioSheet card={portfolioOpen ? portfolio : null} onClose={() => setPortfolioOpen(false)} />
+      <PortfolioSheet card={pageSheet} onClose={() => setPageSheet(null)} />
     </div>
   );
 }

@@ -17,11 +17,14 @@ const ABOUT_IMAGE = { src: "/browse/about--portrait.webp", alt: "Portrait of Chr
 const RECENT_IMAGE = { src: "/browse/recent-work--portrait.webp", alt: "Christopher Kenreigh at a desk with holographic mobile UI screens and a user-flow diagram", width: 1000, height: 558 };
 const ABOUT_SKILLS = ["Design systems", "Design-to-code pipelines", "Data-heavy dashboards", "AI-native (RAG) workflows"];
 
-export function getBrowseCards(resume: ProjectCardData | null, recent: ProjectCardData[], fallbackCompany: string): ProjectCardData[] {
-  const base = { company: fallbackCompany, date: null, liveUrl: null };
+/** Chip labels on the Recent Work and About browse cards (not employers). */
+export const BROWSE_CHIPS = { recent: "Portfolio", about: "Background" };
+
+export function getBrowseCards(resume: ProjectCardData | null, recent: ProjectCardData[], _fallbackCompany: string): ProjectCardData[] {
+  const base = { date: null, liveUrl: null };
   const cards: ProjectCardData[] = [];
   if (resume) cards.push(resume);
-  cards.push({ ...base, id: "recent", title: "Recent Work", summary: TEXT.recent, skills: [...new Set(recent.flatMap((r) => r.skills))], image: RECENT_IMAGE });
-  cards.push({ ...base, id: "about", title: "About", summary: TEXT.about, skills: ABOUT_SKILLS, image: ABOUT_IMAGE });
+  cards.push({ ...base, company: BROWSE_CHIPS.recent, id: "recent", title: "Recent Work", summary: TEXT.recent, skills: [...new Set(recent.flatMap((r) => r.skills))], image: RECENT_IMAGE });
+  cards.push({ ...base, company: BROWSE_CHIPS.about, id: "about", title: "About", summary: TEXT.about, skills: ABOUT_SKILLS, image: ABOUT_IMAGE });
   return cards;
 }

@@ -59,11 +59,14 @@ export function recordToCard(r: MasterRecord): ProjectCardData {
 }
 
 /** Every enabled record as a card (chat results resolve ids against this). */
-export const enabledCards = () => enabledRecords().filter((r) => r.kind !== "portfolio-site").map(recordToCard);
+export const enabledCards = () => enabledRecords().filter((r) => r.kind !== "portfolio-site").map((r) => (r.id === "resume" ? { ...recordToCard(r), company: RESUME_CHIP } : recordToCard(r)));
+
+/** Chip label on the Resume card (Browse + chat) instead of the fallback company. */
+export const RESUME_CHIP = "2014–Present";
 
 export function resumeCard(): ProjectCardData | null {
   const r = getMaster().records.find((x) => x.id === "resume");
-  return r ? recordToCard(r) : null;
+  return r ? { ...recordToCard(r), company: RESUME_CHIP } : null;
 }
 
 /**
