@@ -244,6 +244,7 @@ export default function Landing({
 
   const composer = (
     <form
+      key="composer"
       ref={bar}
       onSubmit={(e) => {
         e.preventDefault();
@@ -322,7 +323,7 @@ export default function Landing({
     // chat mode: a column filling the visible viewport (mobile: .chat-shell, fixed to the visual viewport; desktop: h-dvh) —
     // header on top, the thread is the only scrolling region, composer at the bottom. Landing: the page scrolls and
     // .landing-pad leaves room above the mobile composer bar.
-    <div className={`mx-auto flex max-w-5xl flex-col px-4 sm:px-6 ${chatMode ? "chat-shell h-dvh overflow-hidden" : "landing-pad min-h-dvh pb-10"}`}>
+    <div className={`mx-auto flex max-w-5xl flex-col px-4 sm:px-6 ${chatMode ? "chat-shell h-dvh overflow-hidden" : "landing-pad min-h-dvh pb-10 sm:pb-0"}`}>
       <header className="sticky top-0 z-20 -mx-4 flex flex-none items-center justify-between gap-3 border-b border-black/10 bg-[#f5f5f7]/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-black/70 sm:-mx-6 sm:px-6">
         <div className="flex flex-1 basis-0 items-center gap-4">
           {portfolio && (
@@ -394,8 +395,8 @@ export default function Landing({
       ) : (
         <>
           <section className="pt-10 sm:pt-14">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Designs for easy mode!</h1>
-            <p className="mt-3 max-w-2xl text-lg text-neutral-500">Learn anything about me. Well, almost.</p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Design engineered for results.</h1>
+            <p className="mt-3 max-w-2xl text-lg text-neutral-500">Strategy and craft backed by real technical fluency.</p>
           </section>
 
           <section className="mt-10">
@@ -404,8 +405,21 @@ export default function Landing({
               <ProjectCardGrid cards={browse} onOpen={(c) => browseActions[c.id]?.()} />
             </div>
           </section>
-
-          <section className="mt-14 border-t border-black/10 pt-8 dark:border-white/10">
+        </>
+      )}
+      {/* the same composer element in both modes (no remount on entering chat), outside the mode switch.
+          Landing + desktop only: this wrapper holds the Ask section and the composer together and sticks them to the
+          bottom of the viewport; elsewhere it is display:contents, so mobile and chat mode lay out exactly as before. */}
+      <div
+        key="ask-dock"
+        className={
+          chatMode
+            ? "contents"
+            : "contents sm:sticky sm:bottom-0 sm:mt-auto sm:z-20 sm:-mx-6 sm:block sm:border-t sm:border-black/10 sm:bg-[#f5f5f7]/95 sm:px-6 sm:pb-6 sm:backdrop-blur-md dark:sm:border-white/10 dark:sm:bg-black/95"
+        }
+      >
+        {!chatMode && (
+          <section className="mt-14 border-t border-black/10 pt-8 dark:border-white/10 sm:mt-0 sm:border-t-0 sm:pt-5">
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-semibold text-blue-600 dark:text-blue-400">Ask anything you’d like</h2>
               <button
@@ -434,10 +448,9 @@ export default function Landing({
               ))}
             </div>
           </section>
-        </>
-      )}
-      {/* the same composer element in both modes (no remount on entering chat), outside the mode switch */}
-      {composer}
+        )}
+        {composer}
+      </div>
 
       <SheetShell open={!!top} title={top ? "Recent Work" : ""} onClose={pop}>
         <div className="min-h-0 flex-1 overflow-auto">
